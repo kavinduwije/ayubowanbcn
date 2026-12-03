@@ -9,7 +9,7 @@ RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
 RewriteRule \.(sqlite(?:-wal|-shm)?|db|sql|env|log|zip|bak|map)$ - [F,L,NC]
 RewriteRule ^page-routes\.json$ - [F,L]
 
-RewriteRule ^api/(inquiries|studio/(inquiries|session|quotes)|payments/(quote|checkout|webhook))/?$ api/router.php [L]
+RewriteRule ^api/(weather|inquiries|meals/(config|checkout|order)|studio/(inquiries|session|quotes|meals)|payments/(quote|checkout|webhook))/?$ api/router.php [L]
 
 # Keep assets static; serve generated pages through PHP for security headers.
 RewriteRule ^page\.php$ - [L]

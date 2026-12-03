@@ -61,13 +61,21 @@ function quoteAmount(mixed $amount): int {
     if ($value < 100 || $value > 1000000) throw new InvalidArgumentException('The full quote must be between EUR 1 and EUR 10,000.');
     return $value;
 }
+function quoteText(array $body, string $key, int $min, int $max, string $label): string {
+    $value=$body[$key] ?? null;
+    $length=is_string($value)?mb_strlen(trim($value)):0;
+    if (!is_string($value) || $length<$min || $length>$max) {
+        throw new InvalidArgumentException("$label must contain {$min}–{$max} characters after trimming surrounding spaces (currently $length).");
+    }
+    return trim($value);
+}
 function normaliseQuote(array $body): array {
     $allowed = ['inquiryId','title','providerName','providerContact','itinerary','terms','amount','validDays','confirmed'];
     if (array_diff(array_keys($body), $allowed) || ($body['confirmed'] ?? null) !== true) throw new InvalidArgumentException('Confirm provider availability, the full price and booking terms.');
-    $id = validText($body, 'inquiryId', 16, 16);
-    if (!preg_match('/^AYB-[A-F0-9]{12}$/D', $id)) throw new InvalidArgumentException('Invalid enquiry reference.');
+    $id = $body['inquiryId'] ?? null;
+    if (!is_string($id) || !preg_match('/^AYB-[A-F0-9]{12}$/D', $id)) throw new InvalidArgumentException('Invalid enquiry reference. Refresh the studio and try again.');
     if (!is_int($body['validDays'] ?? null) || $body['validDays'] < 1 || $body['validDays'] > 14) throw new InvalidArgumentException('Quote validity must be 1–14 days.');
-    return ['inquiry_id'=>$id, 'title'=>validText($body,'title',5,160), 'provider_name'=>validText($body,'providerName',2,160), 'provider_contact'=>validText($body,'providerContact',5,254), 'itinerary'=>validText($body,'itinerary',20,6000), 'terms'=>validText($body,'terms',30,6000), 'amount_cents'=>quoteAmount($body['amount'] ?? null), 'expires_at'=>time()+$body['validDays']*86400];
+    return ['inquiry_id'=>$id, 'title'=>quoteText($body,'title',5,160,'Booking title'), 'provider_name'=>quoteText($body,'providerName',2,160,'Experienced tour guide’s name'), 'provider_contact'=>quoteText($body,'providerContact',5,254,'Provider’s business contact'), 'itinerary'=>quoteText($body,'itinerary',20,6000,'Agreed itinerary, inclusions & price breakdown'), 'terms'=>quoteText($body,'terms',30,6000,'Booking, cancellation & refund terms'), 'amount_cents'=>quoteAmount($body['amount'] ?? null), 'expires_at'=>time()+$body['validDays']*86400];
 }
 function quoteByToken(PDO $db, mixed $token): array {
     if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/D', $token)) throw new InvalidArgumentException('Quote not found.');
@@ -201,6 +209,7 @@ function processPaymentEvent(PDO $db, array $config, array $event): void {
     try {
         $seen = $db->prepare('SELECT id FROM payment_events WHERE id=?');$seen->execute([$event['id']]);$prior=$seen->fetchColumn();$seen->closeCursor();
         if ($prior) { $db->exec('COMMIT'); return; }
+        if (function_exists('processMealPaymentEvent')) processMealPaymentEvent($db,$config,$event);
         if (in_array($type,['checkout.session.completed','checkout.session.async_payment_succeeded','checkout.session.async_payment_failed','checkout.session.expired'],true)) {
             $id = $object['id'] ?? '';
             $query=$db->prepare('SELECT q.*,i.locale FROM payment_quotes q JOIN payment_sessions s ON s.quote_id=q.id JOIN inquiries i ON i.id=q.inquiry_id WHERE s.id=?');$query->execute([is_string($id)?$id:'']);$quote=$query->fetch();$query->closeCursor();
@@ -265,7 +274,7 @@ function publicPaymentRequest(PDO $db, array $config, string $path, string $salt
     try {$quote=quoteByToken($db,$body['token'] ?? null);} catch (InvalidArgumentException) {reply(['error'=>'Quote not found. Check the private link sent by Ayubowan.'],404);}
     if ($path==='/api/payments/quote') {
         if (paymentsReady($config) && $quote['status']==='open' && quoteSessions($db,$quote['id'])) $quote=syncQuote($db,$config,$quote);
-        reply(['quote'=>publicQuote($quote,paymentsReady($config))]);
+        reply(['quote'=>publicQuote($quote,paymentsReady($config)),'mode'=>str_contains($config['secret_key'] ?? '', '_live_')?'live':'test']);
     }
     if (!paymentsReady($config)) reply(['error'=>'Online payment is not available. Please contact Ayubowan.'],503);
     if (($body['accepted'] ?? null)!==true) reply(['error'=>'Please accept your written quote and booking terms.'],400);
@@ -287,7 +296,9 @@ function ownerPaymentRequest(PDO $db, array $config, string $method): never {
         try {
             $keys=array_keys($quote);$query=$db->prepare('INSERT INTO payment_quotes (' . implode(',',$keys) . ') VALUES (' . implode(',',array_fill(0,count($keys),'?')) . ')');$query->execute(array_values($quote));
         } catch (PDOException $e) {if ($e->getCode()==='23000') reply(['error'=>'This enquiry already has an active or paid quote. Cancel the unpaid quote before replacing it.'],409);throw $e;}
-        $quote['locale']=$locale;reply(['id'=>$quote['id'],'payment_url'=>paymentPage($quote)],201);
+        $saved=$db->prepare('SELECT * FROM payment_quotes WHERE id=?');$saved->execute([$quote['id']]);$created=$saved->fetch();$saved->closeCursor();
+        $created['locale']=$locale;$created['payment_url']=paymentPage($created);unset($created['token']);
+        reply(['id'=>$created['id'],'payment_url'=>$created['payment_url'],'quote'=>$created],201);
     }
     if ($method==='DELETE') {
         $body=requestBody(1024);

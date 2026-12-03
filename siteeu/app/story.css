@@ -1,0 +1,76 @@
+/*
+ * "Our story" section: the photographs stay full-bleed, and the copy sits on a
+ * deep-green frosted panel so it reads clearly over any slide.
+ * Scoped to #our-story so it wins over the older overlay rules in globals.css.
+ */
+#our-story .story-photo { background: #0b302c; border-radius: 18px; box-shadow: 0 30px 60px -40px #0b302c99; }
+#our-story .story-photo .photo-carousel-slide { background: #0b302c; }
+
+/* Soft vignette on the photo so the caption and dots always sit on calm tones. */
+#our-story .story-photo .photo-carousel-viewport::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #0b302c33 0%, #0b302c00 22%, #0b302c00 70%, #0b302c8c 100%); }
+
+#our-story .story-photo .photo-carousel-overlay { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 560px); padding: 28px; }
+
+/* ---------- The panel ---------- */
+#our-story .story-photo .story-copy {
+  grid-column: 2; position: relative; overflow: hidden; isolation: isolate;
+  padding: 48px 46px 44px; border-radius: 16px;
+  background: linear-gradient(155deg, #12443fef 0%, #0c332ff5 55%, #0a2b27fa 100%);
+  border: 1px solid #ffdc8338;
+  box-shadow: 0 24px 50px -24px #05161480, inset 0 1px 0 #ffffff14;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+}
+/* Warm glow in the corner and a gold accent bar along the top. */
+#our-story .story-photo .story-copy::before { content: ""; position: absolute; z-index: -1; right: -120px; top: -140px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, #ffbe2933 0%, #ffbe2900 70%); pointer-events: none; }
+#our-story .story-photo .story-copy::after { content: ""; position: absolute; left: 46px; top: 0; width: 72px; height: 4px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, var(--gold), var(--orange)); }
+
+/* Clean type: no outlines or heavy shadows needed on a solid panel. */
+#our-story .story-photo .story-copy :is(h2, h3, p, a, .eyebrow) { text-shadow: none; -webkit-text-stroke: 0; }
+#our-story .story-photo .story-copy .eyebrow { color: #ffdc83; }
+#our-story .story-photo .story-copy h2 { color: #fffaf0; font-size: clamp(42px, 4.2vw, 62px); margin: 20px 0 22px; }
+#our-story .story-photo .story-copy h2 em { color: #ffcf60; }
+#our-story .story-photo .story-lead { color: #fffaf0; font-weight: 500; font-size: 17px; line-height: 1.65; max-width: 430px; }
+#our-story .story-photo .story-copy > p:not(.story-lead) { color: #d5e2dc; font-weight: 400; font-size: 14px; line-height: 1.85; max-width: 460px; margin-top: 14px; }
+#our-story .story-photo .story-legal-link { color: #ffdc83; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Promises become little cards with icon badges. */
+#our-story .story-photo .story-promises { margin: 28px 0 26px; gap: 10px; }
+#our-story .story-photo .story-promises > div { gap: 16px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: #ffffff0d; border: 1px solid #ffffff14; transition: background .4s, border-color .4s, transform .5s var(--ease-out-expo, ease); }
+#our-story .story-photo .story-promises > div:hover { background: #ffffff17; border-color: #ffdc8340; transform: translateX(4px); }
+#our-story .story-photo .story-promises > div > svg { box-sizing: content-box; width: 20px; height: 20px; padding: 10px; border-radius: 50%; color: #ffdc83; background: #ffdc831f; border: 1px solid #ffdc8340; filter: none; margin-top: 0; }
+#our-story .story-photo .story-promises h3 { color: #fffaf0; font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+#our-story .story-photo .story-promises p { color: #c9d8d1; font-weight: 400; font-size: 12.5px; line-height: 1.7; max-width: none; }
+#our-story .story-photo .text-link { color: #ffdc83; border-color: #ffdc83; font-size: 13px; }
+#our-story .story-photo .text-link:hover { color: #fffaf0; border-color: #fffaf0; }
+
+/* ---------- Caption and dots live on the photo side ---------- */
+#our-story .story-photo .photo-carousel-caption { left: 28px; bottom: 28px; max-width: calc(100% - 560px - 84px); padding: 10px 14px; border-radius: 10px; background: #0b302cc7; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: none; font-size: 12px; color: #fffaf0; }
+#our-story .story-photo .photo-carousel-caption small { color: #d5e2dc; }
+#our-story .story-photo .photo-carousel-controls { left: 28px; top: 28px; bottom: auto; transform: none; padding: 2px 6px; border-radius: 999px; background: #0b302c99; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+@media (max-width: 1100px) {
+  #our-story .story-photo .photo-carousel-overlay { grid-template-columns: minmax(200px, 1fr) minmax(0, 500px); padding: 22px; }
+  #our-story .story-photo .story-copy { padding: 42px 34px 36px; }
+  #our-story .story-photo .story-copy::after { left: 34px; }
+  #our-story .story-photo .photo-carousel-caption { left: 22px; bottom: 22px; max-width: calc(100% - 500px - 66px); }
+  #our-story .story-photo .photo-carousel-controls { left: 22px; top: 22px; }
+}
+
+/* ---------- Phones: photo on top, panel tucked up underneath ---------- */
+@media (max-width: 767px) {
+  #our-story .story-photo { border-radius: 14px; }
+  #our-story .story-photo .photo-carousel-viewport { position: relative; inset: auto; height: 300px; }
+  #our-story .story-photo .photo-carousel-overlay { display: block; padding: 0 10px 10px; margin-top: -44px; }
+  #our-story .story-photo .story-copy { padding: 36px 22px 28px; border-radius: 14px; }
+  #our-story .story-photo .story-copy::after { left: 22px; }
+  #our-story .story-photo .story-copy h2 { font-size: clamp(40px, 11vw, 54px); }
+  #our-story .story-photo .story-lead { font-size: 16px; }
+  #our-story .story-photo .story-promises > div { padding: 12px 14px; gap: 13px; }
+  #our-story .story-photo .story-promises > div > svg { width: 18px; height: 18px; padding: 9px; }
+  #our-story .story-photo .photo-carousel-caption { top: 14px; left: 14px; right: 14px; bottom: auto; max-width: none; width: fit-content; font-size: 11px; padding: 8px 12px; }
+  #our-story .story-photo .photo-carousel-controls { top: 206px; left: 50%; transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #our-story .story-photo .story-promises > div, #our-story .story-photo .story-promises > div:hover { transition: none; transform: none; }
+}

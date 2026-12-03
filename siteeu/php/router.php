@@ -5,7 +5,8 @@ require_once __DIR__ . '/core.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-if (!in_array($path, ['/api/inquiries','/api/studio/inquiries','/api/studio/session','/api/studio/quotes','/api/payments/quote','/api/payments/checkout','/api/payments/webhook'], true)) reply(['error'=>'Not found'], 404);
+if (rtrim((string)$path, '/') === '/api/weather') { require_once __DIR__.'/weather.php'; weatherEndpoint(); }
+if (!in_array($path, ['/api/inquiries','/api/studio/inquiries','/api/studio/session','/api/studio/quotes','/api/studio/meals','/api/meals/config','/api/meals/checkout','/api/meals/order','/api/payments/quote','/api/payments/checkout','/api/payments/webhook'], true)) reply(['error'=>'Not found'], 404);
 
 try {
     umask(0077);
@@ -33,7 +34,11 @@ try {
 
     require_once __DIR__ . '/payments.php';
     paymentSchema($db);
+    require_once __DIR__ . '/meals.php';
+    mealSchema($db);
+    $mealConfig = mealConfig($private);
     $stripeConfig = paymentConfig($private);
+    if (str_starts_with($path, '/api/meals/')) publicMealRequest($db, $mealConfig, $stripeConfig, $path, $salt);
     if ($path === '/api/payments/webhook') paymentWebhook($db, $stripeConfig);
     if (str_starts_with($path, '/api/payments/')) publicPaymentRequest($db, $stripeConfig, $path, $salt);
 
@@ -92,6 +97,7 @@ try {
         reply(['authenticated'=>true,'csrf'=>$_SESSION['csrf']]);
     }
     if (!ownerAuthenticated($ownerHash)) reply(['error'=>'Unauthorized'],403);
+    if ($path === '/api/studio/meals') ownerMealRequest($db, $mealConfig, $stripeConfig, $method);
     if ($path === '/api/studio/quotes') ownerPaymentRequest($db, $stripeConfig, $method);
     if ($method === 'GET') {
         $leads = $db->query('SELECT id,name,email,phone,travel_date,guests,language,vehicle,experiences,message,estimate_eur,status,notification_status,created_at FROM inquiries ORDER BY created_at DESC LIMIT 100')->fetchAll();

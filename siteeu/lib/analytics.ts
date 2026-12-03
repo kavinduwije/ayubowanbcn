@@ -47,7 +47,7 @@ export function saveAnalyticsConsent(analytics: boolean): void {
 export function refreshAnalyticsConsent(): void { memoryConsent = null; storageUnavailable = false; }
 
 export function publicAnalyticsPath(path: string): boolean {
-  return !/^\/(?:es\/)?(?:studio|api|payment)(?:\/|$)/.test(path);
+  return !/^\/(?:es\/)?(?:studio|api|payment|meal-order)(?:\/|$)/.test(path);
 }
 
 export function analyticsPageUrl(href: string): string {

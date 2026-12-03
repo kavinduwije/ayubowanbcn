@@ -127,7 +127,7 @@ test("withdrawal blocks events, disables the tag and removes only analytics cook
 });
 
 test("private owner/API/payment pages are never measured, including after public navigation", async () => {
-  for (const path of ["/studio/", "/api/studio/inquiries", "/es/studio/", "/payment/", "/es/payment/"]) {
+  for (const path of ["/studio/", "/api/studio/inquiries", "/es/studio/", "/payment/", "/es/payment/", "/meal-order/", "/es/meal-order/"]) {
     await fixture(({ analytics: a, scripts, events }) => {
       a.saveAnalyticsConsent(true); a.enableAnalytics("G-TESTING001");
       a.trackAnalyticsEvent("generate_lead", "en");

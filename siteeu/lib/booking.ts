@@ -34,16 +34,23 @@ export const inquirySchema = z.object({
 
 export type Inquiry = z.infer<typeof inquirySchema>;
 export type Plan = Pick<Inquiry, "experiences" | "guests" | "vehicle">;
-export function estimatePlan(plan: Plan): { host: number | null; transport: number | null; total: number | null; custom: boolean } {
+/** Fixed multi-day package price for the whole party: per person (solo rate for one traveller) or per couple/room of two. */
+export function packageTotal(pkg: { from: number; unit: "person" | "couple"; solo?: number }, guests: number) {
+  if (pkg.unit === "couple") return pkg.from * Math.ceil(guests / 2);
+  return guests === 1 && pkg.solo ? pkg.solo : pkg.from * guests;
+}
+export function estimatePlan(plan: Plan): { host: number | null; transport: number | null; packages: number | null; total: number | null; custom: boolean } {
   const selected = experiences.filter((item) => plan.experiences.includes(item.slug));
-  if (selected.some((item) => item.price === null)) {
-    return { host: null, transport: null, total: null, custom: true };
+  if (selected.some((item) => item.price === null && !item.packagePrice)) {
+    return { host: null, transport: null, packages: null, total: null, custom: true };
   }
+  const guided = selected.filter((item) => !item.packagePrice);
+  const packages = selected.reduce((total, item) => total + (item.packagePrice ? packageTotal(item.packagePrice, plan.guests) : 0), 0);
   const multiplier = plan.guests <= 2 ? 1 : plan.guests <= 4 ? 1.4 : 1.8;
-  const host = Math.round(selected.reduce((total, item) => total + (item.price ?? 0), 0) * multiplier);
-  const transport = plan.vehicle === "walking" ? 0 : selected.reduce((total, item) => {
+  const host = Math.round(guided.reduce((total, item) => total + (item.price ?? 0), 0) * multiplier);
+  const transport = plan.vehicle === "walking" ? 0 : guided.reduce((total, item) => {
     const dayTrip = item.category === "day-trip";
     return total + (plan.vehicle === "van" ? (dayTrip ? 220 : 100) : (dayTrip ? 140 : 60));
   }, 0);
-  return { host, transport, total: host + transport, custom: plan.guests > 7 };
+  return { host, transport, packages, total: host + transport + packages, custom: plan.guests > 7 };
 }

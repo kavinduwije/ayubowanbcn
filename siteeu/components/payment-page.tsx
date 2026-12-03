@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, CreditCard, LoaderCircle, LockKeyhole, MessageCircle, RefreshCw } from "lucide-react";
 import { Brand } from "./brand";
 import { localPath, siteConfig, textFor, type Locale } from "@/lib/site-config";
+import { rememberMetaPurchase } from "@/lib/meta-pixel";
 
 type Quote = {id:string;inquiry_id:string;title:string;provider_name:string;provider_contact:string;itinerary:string;terms:string;amount_cents:number;currency:string;status:string;expires_at:number;travel_date:string;guests:number;paid_at:string|null;refunded_cents:number;refund_pending_cents:number;refund_problem:number;seller:string;paymentsReady:boolean;expired:boolean};
 export function PaymentPage({locale}:{locale:Locale}) {
@@ -21,6 +22,7 @@ export function PaymentPage({locale}:{locale:Locale}) {
       const data=await response.json();
       if(!response.ok) throw new Error(locale==="es"?"No podemos consultar el presupuesto. Revisa el enlace o contacta con Ayubowan.":data.error||"We could not load your quote. Please try again.");
       setQuote(data.quote);
+      void rememberMetaPurchase({id:data.quote.id,amountCents:data.quote.amount_cents,paidAt:data.quote.paid_at,status:data.quote.status,mode:data.mode,category:"experience",held:data.quote.refund_pending_cents>0||data.quote.refund_problem>0});
     }catch(failure){setError(failure instanceof Error?failure.message:"Please try again.");}
     finally{setLoading(false);}
   },[locale]);

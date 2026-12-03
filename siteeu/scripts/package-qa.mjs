@@ -7,7 +7,7 @@ await mkdir(directory,{recursive:true});
 await cp('php/router.php', `${directory}/router.php`);
 await cp('php/core.php', `${directory}/core.php`);
 await cp('php/payments.php', `${directory}/payments.php`);
-await writeFile(`${directory}/catalog.json`,JSON.stringify(Object.fromEntries(experiences.map(x=>[x.slug,{price:x.price,category:x.category}]))));
+await writeFile(`${directory}/catalog.json`,JSON.stringify(Object.fromEntries(experiences.map(x=>[x.slug,{price:x.price,category:x.category,package:x.packagePrice?{from:x.packagePrice.from,unit:x.packagePrice.unit,solo:x.packagePrice.solo??null}:null}]))));
 await writeFile(`${directory}/index.php`,`<?php
 declare(strict_types=1);
 $endpoint = $_GET['endpoint'] ?? '';

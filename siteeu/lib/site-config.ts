@@ -7,8 +7,13 @@ export const siteConfig = {
   url: "https://ayubowanbarcelona.es",
   publicLaunchReady: true, // Owner approved public indexing on 15 October 2026.
   googleAnalyticsMeasurementId: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ?? "", // Public G- ID; see DEPLOYMENT.md. Empty disables Analytics.
+  metaPixelId: "1415083738354658", // Public advertising ID. Loaded only with separate marketing consent.
   contactEmail: "hola@ayubowanbarcelona.es", // Mailbox created; send/receive testing is still required.
   contactEmailVerified: false,
+  socialProfiles: {
+    facebook: "https://www.facebook.com/ayubowanbarcelona",
+    instagram: "https://www.instagram.com/ayubowanbarcelona/",
+  },
   whatsappNumber: "34611211754", // Owner-supplied international digits; test the chat destination.
   hostName: "Ashan Karunathilake",
   operatorName: "TIPSTOTRIP TECHNOLOGIES S.L.",

@@ -1,0 +1,8 @@
+import type { ExperiencePhoto } from "./experiences";
+
+export const storyPhotos: ExperiencePhoto[] = [
+  { src: "/images/tibidabo-story.webp", position: "38% center", alt: { en: "Tibidabo’s colourful Ferris wheel above Barcelona and the Mediterranean Sea", es: "La noria de colores del Tibidabo sobre Barcelona y el Mediterráneo" }, caption: { en: "Tibidabo · A city full of possibility", es: "Tibidabo · Una ciudad llena de posibilidades" }, credit: { name: "Boris YUE / Unsplash", url: "https://unsplash.com/photos/u1USVjZrPdY" } },
+  { src: "/images/barcelona-beaches.webp", alt: { en: "Barcelona’s beach and Mediterranean coastline", es: "La playa y la costa mediterránea de Barcelona" }, caption: { en: "Barcelona · A little Mediterranean warmth", es: "Barcelona · Calidez mediterránea" }, credit: { name: "Corey Buckley / Unsplash", url: "https://unsplash.com/photos/awRMzLuVN8A" } },
+  { src: "/images/montserrat.webp", alt: { en: "Montserrat’s monastery beneath its distinctive mountain peaks", es: "El monasterio de Montserrat bajo sus singulares cimas" }, caption: { en: "Montserrat · Room to discover more", es: "Montserrat · Espacio para descubrir más" }, credit: { name: "Sam Carden / Unsplash", url: "https://unsplash.com/photos/ebSmahncpjw" } },
+  { src: "/images/gothic-quarter.webp", alt: { en: "Barcelona Cathedral and its historic square", es: "La Catedral de Barcelona y su plaza histórica" }, caption: { en: "The old city · Stories worth sharing", es: "El casco antiguo · Historias para compartir" }, credit: { name: "Walter Martin / Unsplash", url: "https://unsplash.com/photos/B55Mvns1xjs" } },
+];

@@ -1,0 +1,97 @@
+/*
+ * Ayubowan motion layer.
+ * Everything here sits behind `prefers-reduced-motion: no-preference`, so
+ * visitors who ask for less motion get the static site unchanged.
+ * Only transform/opacity/filter are animated to stay on the compositor.
+ */
+:root {
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+  --ease-out-quart: cubic-bezier(.25, 1, .5, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Page transitions (cross-document View Transitions) ---------- */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: page-out .28s var(--ease-out-quart) both; }
+  ::view-transition-new(root) { animation: page-in .55s var(--ease-out-expo) both; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation-duration: 0s; }
+  @keyframes page-out { to { opacity: 0; transform: translateY(-10px); } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(18px); } }
+
+  /* ---------- Header links ---------- */
+  .desktop-nav a { position: relative; }
+  .desktop-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease-out-expo); }
+  .desktop-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* ---------- Scroll progress bar (CSS scroll-driven, no JS) ---------- */
+  @supports (animation-timeline: scroll()) {
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none; background: linear-gradient(90deg, var(--maroon), var(--orange), var(--gold)); transform-origin: 0 50%; transform: scaleX(0); animation: scroll-progress linear both; animation-timeline: scroll(root block); }
+    @keyframes scroll-progress { to { transform: scaleX(1); } }
+  }
+
+  /* ---------- Hero entrance ---------- */
+  .hero { animation: hero-frame 1.1s var(--ease-out-expo) both; }
+  .hero-image { transform: translate3d(var(--hero-shift-x, 0px), var(--hero-shift-y, 0px), 0) scale(1.06); transition: transform 1.2s var(--ease-out-expo); animation: hero-image-in 2.2s var(--ease-out-expo) both; will-change: transform; }
+  .hero-content > *, .hero-socials, .hero-image-note, .hero-coordinates { animation: rise-in 1s var(--ease-out-expo) both; }
+  .hero-content > :nth-child(1) { animation-delay: .25s; }
+  .hero-content > :nth-child(2) { animation-delay: .38s; }
+  .hero-content > :nth-child(3) { animation-delay: .52s; }
+  .hero-content > :nth-child(4) { animation-delay: .64s; }
+  .hero-content > :nth-child(5) { animation-delay: .76s; }
+  .hero-socials { animation-delay: .9s; }
+  .hero-image-note, .hero-coordinates { animation-delay: 1.05s; }
+  .hero h1 em { display: inline-block; animation: em-in 1.3s var(--ease-out-expo) .55s both; }
+  @keyframes hero-frame { from { clip-path: inset(4% 3% 4% 3% round 18px); } to { clip-path: inset(0 round 12px); } }
+  @keyframes hero-image-in { from { opacity: 0; scale: 1.12; filter: saturate(.7); } to { opacity: 1; scale: 1; filter: none; } }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes em-in { from { opacity: 0; transform: translateY(.35em) rotate(-1.5deg); filter: blur(6px); } }
+
+  /* Scroll parallax: hero artwork drifts slower than the page. */
+  @supports (animation-timeline: view()) {
+    .hero-image { animation: hero-image-in 2.2s var(--ease-out-expo) both, hero-parallax linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+    @keyframes hero-parallax { to { translate: 0 14%; } }
+    .beyond-feature > img { animation: image-drift linear both; animation-timeline: view(); animation-range: cover; }
+    @keyframes image-drift { from { translate: 0 -4%; scale: 1.08; } to { translate: 0 4%; scale: 1.08; } }
+  }
+
+  /* ---------- Scroll reveal (driven by components/motion.tsx) ---------- */
+  .motion-ready [data-reveal] { transition: opacity .9s var(--ease-out-expo), transform .9s var(--ease-out-expo), filter .9s var(--ease-out-expo); transition-delay: var(--reveal-delay, 0ms); }
+  .motion-ready [data-reveal=""] { opacity: 0; transform: translateY(34px); filter: blur(4px); }
+  .motion-ready [data-reveal="in"] { opacity: 1; transform: none; filter: none; }
+  /* Cards keep their own hover transform once revealed. */
+  .motion-ready .experience-card[data-reveal="in"], .motion-ready .note-card[data-reveal="in"], .motion-ready .guide-card[data-reveal="in"] { transform: translateY(var(--lift, 0px)); }
+
+  /* ---------- Cards: lift, image zoom, arrow nudge ---------- */
+  .experience-card, .note-card, .guide-card { --lift: 0px; transform: translateY(var(--lift)); transition: transform .6s var(--ease-out-expo); }
+  .experience-card:hover, .note-card:hover, .guide-card:hover { --lift: -6px; }
+  .card-image, .note-image { transition: box-shadow .6s var(--ease-out-expo); }
+  .experience-card:hover .card-image, .note-card:hover .note-image { box-shadow: 0 22px 40px -18px #3b1d2859; }
+  .card-image > img, .card-image img, .note-image img { transition: transform 1.1s var(--ease-out-expo), filter .6s; }
+  .experience-card:hover .card-image img { transform: scale(1.07); }
+  .note-card:hover .note-image img { transform: scale(1.06); }
+  .circle-link { transition: background .3s, transform .5s var(--ease-out-expo), border-color .3s; }
+  .experience-card:hover .circle-link { background: var(--gold); border-color: var(--gold); transform: rotate(45deg); }
+  .image-tag { transition: transform .5s var(--ease-out-expo); }
+  .experience-card:hover .image-tag { transform: translateY(-3px); }
+
+  /* ---------- Buttons & links ---------- */
+  .button { position: relative; overflow: hidden; isolation: isolate; transition: background .25s, transform .4s var(--ease-out-expo), box-shadow .4s var(--ease-out-expo); }
+  .button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, #ffffff40 50%, transparent 70%); transform: translateX(-120%); transition: transform .8s var(--ease-out-expo); }
+  .button:hover::before { transform: translateX(120%); }
+  .button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px #3b1d2899; }
+  .button:active { transform: translateY(0); }
+  .text-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease-out-expo), color .25s, border-color .25s; }
+  .text-link:hover { background-size: 100% 1px; }
+  .text-link svg { transition: transform .4s var(--ease-out-expo); }
+  .text-link:hover svg { transform: translateX(4px); }
+
+  /* ---------- Feature blocks ---------- */
+  .beyond-feature > img { transition: transform 1.2s var(--ease-out-expo); }
+  .step-number { position: relative; }
+  .step-number::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease-out-expo) calc(var(--reveal-delay, 0ms) + .2s); }
+  .steps > [data-reveal="in"] .step-number::before { transform: scaleX(1); }
+  .faq-list details[open] p { animation: rise-in .5s var(--ease-out-expo) both; }
+  .welcome-note { transition: transform .6s var(--ease-out-expo); }
+  .welcome-note:hover { transform: rotate(0deg) translateY(-4px); }
+}

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Globe2, Menu, X } from "lucide-react";
 import { Brand } from "./brand";
+import { HeaderWeather } from "./header-weather";
 import { type Locale, localPath, textFor } from "@/lib/site-config";
 
 export function Header({ locale }: { locale: Locale }) {
@@ -27,11 +28,11 @@ export function Header({ locale }: { locale: Locale }) {
   };
   const nav = [
     ["/experiences", textFor(locale, "Our experiences", "Experiencias")],
-    ["/#our-story", textFor(locale, "The Ayubowan way", "Nuestra esencia")],
     ["/travel-notes", textFor(locale, "Travel notes", "Notas de viaje")],
+    ["/#our-story", textFor(locale, "Our Story", "Nuestra historia")],
   ];
   return <header className="site-header">
-    <a className="brand-link" href={localPath("/", locale)} aria-label="Ayubowan Barcelona home"><Brand /></a>
+    <div className="header-identity"><a className="brand-link" href={localPath("/", locale)} aria-label="Ayubowan Barcelona home"><Brand /></a><HeaderWeather locale={locale}/></div>
     <nav className="desktop-nav" aria-label={textFor(locale, "Main navigation", "Navegación principal")}>{nav.map(([href, label]) => <a key={href} href={localPath(href, locale)}>{label}</a>)}</nav>
     <div className="header-actions"><button className="language-button" onClick={switchLocale} aria-label={locale === "en" ? "Cambiar a español" : "Switch to English"}><Globe2 size={16} /><span>{locale === "en" ? "EN" : "ES"}</span></button>
       <a className="button button-dark header-cta" href={localPath("/plan-your-trip", locale)}>{textFor(locale, "Let’s plan your trip", "Planea tu viaje")}<ArrowUpRight size={17} /></a>

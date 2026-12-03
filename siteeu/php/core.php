@@ -73,18 +73,25 @@ function estimate(array $data, array $catalog): int {
     // -1 means a quote is required in the existing NOT NULL integer column.
     // Keep the production schema and earlier enquiries intact; never show it as EUR.
     foreach ($data['experiences'] as $slug) {
-        if ($catalog[$slug]['price'] === null) return -1;
+        if ($catalog[$slug]['price'] === null && empty($catalog[$slug]['package'])) return -1;
     }
-    $host = 0; $transport = 0;
+    $host = 0; $transport = 0; $packages = 0; $guests = (int)$data['guests'];
     foreach ($data['experiences'] as $slug) {
-        $item = $catalog[$slug]; $host += $item['price'];
+        $item = $catalog[$slug];
+        if (!empty($item['package'])) {
+            // Fixed multi-day package: per couple (rooms of two) or per person, with a solo rate for one traveller.
+            $pkg = $item['package'];
+            $packages += $pkg['unit'] === 'couple' ? $pkg['from'] * (int)ceil($guests / 2) : (($guests === 1 && !empty($pkg['solo'])) ? $pkg['solo'] : $pkg['from'] * $guests);
+            continue;
+        }
+        $host += $item['price'];
         if ($data['vehicle'] !== 'walking') {
             $day = $item['category'] === 'day-trip';
             $transport += $data['vehicle'] === 'van' ? ($day ? 220 : 100) : ($day ? 140 : 60);
         }
     }
     $factor = $data['guests'] <= 2 ? 1 : ($data['guests'] <= 4 ? 1.4 : 1.8);
-    return (int)round($host * $factor) + $transport;
+    return (int)round($host * $factor) + $transport + $packages;
 }
 function rateLimit(PDO $db, string $kind, string $salt, int $limit, int $seconds): void {
     $now = time(); $window = intdiv($now, $seconds); $expiry = ($window + 1) * $seconds;

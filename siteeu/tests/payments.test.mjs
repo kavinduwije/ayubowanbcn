@@ -40,12 +40,22 @@ try {
     assert.equal((await request('/api/studio/quotes','POST',quote,{Cookie:cookie})).status,403);
     assert.equal((await request('/api/studio/quotes','POST',{...quote,confirmed:false},owner)).status,400);
     assert.equal((await request('/api/studio/quotes','POST',{...quote,amount:'0.01'},owner)).status,400);
+    for(const [field,label] of Object.entries({title:'Booking title',providerName:'Experienced tour guide’s name',providerContact:'Provider’s business contact',itinerary:'Agreed itinerary, inclusions & price breakdown',terms:'Booking, cancellation & refund terms'})){
+      const invalid=await request('/api/studio/quotes','POST',{...quote,[field]:'  x  '},owner);assert.equal(invalid.status,400);
+      const message=(await invalid.json()).error;assert.ok(message.startsWith(label));assert.match(message,/currently 1/);assert.doesNotMatch(message,/Invalid text length/);
+    }
     r=await request('/api/studio/quotes','POST',quote,owner);assert.equal(r.status,201);const data=await r.json();quoteId=data.id;token=new URL(data.payment_url).hash.slice(1);assert.match(token,/^[a-f0-9]{64}$/);
+    assert.equal(data.quote.id,data.id);assert.equal(data.quote.payment_url,data.payment_url);assert.equal(data.quote.amount_cents,18025);
+    assert.equal(data.quote.provider_contact,quote.providerContact);assert.equal(data.quote.itinerary,quote.itinerary);assert.equal(data.quote.terms,quote.terms);
+    assert.equal(data.quote.status,'open');assert.equal(Math.round((data.quote.expires_at*1000-Date.parse(data.quote.created_at))/86400000),3);
+    assert.equal(Object.hasOwn(data.quote,'token'),false);
+    const saved=(await (await request('/api/studio/quotes','GET',{},owner)).json()).quotes.find(q=>q.id===data.id);
+    assert.deepEqual(data.quote,saved);
     assert.equal((await request('/api/studio/quotes','POST',quote,owner)).status,409);
     assert.equal((await request('/api/studio/inquiries','PATCH',{id:reference,status:'closed'},owner)).status,409);
   });
   await check('private quote reads expose agreed details without traveller email or card fields; checkout requires acceptance',async()=>{
-    r=await request('/api/payments/quote','POST',{token});assert.equal(r.status,200);const body=await r.json();assert.equal(body.quote.amount_cents,18025);assert.equal(body.quote.provider_name,'Example guide');assert.doesNotMatch(JSON.stringify(body),/qa@example|sk_test|whsec|request_id/);
+    r=await request('/api/payments/quote','POST',{token});assert.equal(r.status,200);const body=await r.json();assert.equal(body.mode,'test');assert.equal(body.quote.amount_cents,18025);assert.equal(body.quote.provider_name,'Example guide');assert.doesNotMatch(JSON.stringify(body),/qa@example|sk_test|whsec|request_id/);
     assert.equal((await request('/api/payments/checkout','POST',{token,accepted:false})).status,400);
     assert.equal((await request('/api/payments/checkout','POST',{token,accepted:true,amount:1})).status,400);
   });

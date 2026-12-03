@@ -7,13 +7,18 @@
   },
   "scripts": {
     "dev": "next dev",
+    "weather:dev": "php -S 127.0.0.1:3004 -t deployment/public_html scripts/local-preview.php",
+    "preview": "php -S 127.0.0.1:3004 -t deployment/public_html scripts/local-preview.php",
     "build": "next build --webpack && node --experimental-strip-types scripts/package.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/booking.test.ts tests/analytics.test.mjs",
+    "test": "node --experimental-strip-types --test tests/booking.test.ts tests/analytics.test.mjs tests/meta-pixel.test.mjs tests/quote-messages.test.ts tests/weather.test.ts",
+    "test:weather": "node tests/weather.test.mjs",
     "test:hosting": "node --experimental-strip-types tests/hosting.mjs",
     "test:seo": "node --experimental-strip-types tests/seo.mjs",
     "test:payments": "node --experimental-strip-types tests/payments.test.mjs",
-    "test:payments:hosting": "node tests/payments-hosting.mjs"
+    "test:payments:hosting": "node tests/payments-hosting.mjs",
+    "meals:prepare": "node scripts/prepare-meals.mjs",
+    "test:meals": "node tests/meals.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

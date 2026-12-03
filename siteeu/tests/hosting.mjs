@@ -18,7 +18,16 @@ await check('homepage has pre-rendered content, the real domain, and security he
  assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);
 });
 await check('English and Spanish tour, article, policy, and planner routes work',async()=>{
- await Promise.all(publicPaths.flatMap(path=>['en','es'].map(async locale=>{const url=canonicalUrl(path,locale);const r=await fetch(url);assert.equal(r.status,200,url);const html=await r.text();assert.match(html,locale==='es'?/<html lang="es"/:/<html lang="en"/);assert.ok(html.includes(`<link rel="canonical" href="${url}"`),url);const robots=html.match(/<meta name="robots" content="([^"]*)"/)?.[1];assert.ok(robots,url);assert.equal(robots.includes('noindex'),!siteConfig.publicLaunchReady,url);}))); 
+ // Bound requests to respect shared-host PHP worker limits as the catalog grows.
+ const routes=publicPaths.flatMap(path=>['en','es'].map(locale=>({path,locale})));
+ for(let offset=0;offset<routes.length;offset+=4) await Promise.all(routes.slice(offset,offset+4).map(async ({path,locale})=>{const url=canonicalUrl(path,locale);const r=await fetch(url);assert.equal(r.status,200,url);const html=await r.text();assert.match(html,locale==='es'?/<html lang="es"/:/<html lang="en"/);assert.ok(html.includes(`<link rel="canonical" href="${url}"`),url);const robots=html.match(/<meta name="robots" content="([^"]*)"/)?.[1];assert.ok(robots,url);assert.equal(robots.includes('noindex'),!siteConfig.publicLaunchReady,url);}));
+});
+await check('search icons are declared, crawlable images at stable URLs',async()=>{
+ const html=await (await fetch(origin+'/')).text();assert.match(html, /rel="icon" href="\/favicon.png"/);
+ for(const [path,type] of [['/favicon.png','image/png'],['/favicon.ico','image/'],['/brand/ayubowan-symbol.png','image/png']]) {
+  const r=await fetch(origin+path);assert.equal(r.status,200,path);assert.ok(r.headers.get('content-type')?.startsWith(type),path);
+  const bytes=new Uint8Array(await r.arrayBuffer());assert.ok(bytes.length>100,path);
+ }
 });
 await check('unknown tours return 404; robots and sitemap use the real domain',async()=>{
  assert.equal((await fetch(origin+'/experiences/not-a-tour/')).status,404);

@@ -32,6 +32,23 @@ check('only complete provider-confirmed owner quotes can be created; public view
     $q['id']='AYQ-FFFFFFFFFFFFFFFF';$q['token']=str_repeat('b',64);unset($q['email'],$q['travel_date'],$q['guests'],$q['locale']);
     fails(function()use($db,$q){$keys=array_keys($q);$db->prepare('INSERT INTO payment_quotes ('.implode(',',$keys).') VALUES ('.implode(',',array_fill(0,count($keys),'?')).')')->execute(array_values($q));});
 });
+check('quote text validation names each invalid field and counts trimmed Unicode characters',function(){
+    [,,,$body]=fixture();
+    foreach (['title'=>'Booking title','providerName'=>'Experienced tour guide’s name','providerContact'=>'Provider’s business contact','itinerary'=>'Agreed itinerary, inclusions & price breakdown','terms'=>'Booking, cancellation & refund terms'] as $key=>$label) {
+        foreach (['   x   ',str_repeat('x',6001),null] as $value) {
+            try {normaliseQuote(array_replace($body,[$key=>$value]));throw new RuntimeException('Expected invalid quote field');}
+            catch (InvalidArgumentException $e) {ok(str_starts_with($e->getMessage(),$label));ok(!str_contains($e->getMessage(),'Invalid text length'));}
+        }
+    }
+    try {normaliseQuote(array_replace($body,['terms'=>'  Pay now   ']));throw new RuntimeException('Expected short terms');}
+    catch (InvalidArgumentException $e) {ok(str_contains($e->getMessage(),'30–6000'));ok(str_contains($e->getMessage(),'currently 7'));}
+    $normalised=normaliseQuote(array_replace($body,['title'=>'  My Barcelona day  ','providerName'=>'ආයුබෝවන්','itinerary'=>str_repeat('😀',20)]));
+    ok($normalised['title']==='My Barcelona day');ok($normalised['itinerary']===str_repeat('😀',20));
+    foreach (['bad',null] as $id) {
+        try {normaliseQuote(array_replace($body,['inquiryId'=>$id]));throw new RuntimeException('Expected invalid reference');}
+        catch (InvalidArgumentException $e) {ok(str_starts_with($e->getMessage(),'Invalid enquiry reference.'));}
+    }
+});
 check('webhook signatures reject tampering, missing signatures, stale and future timestamps and accept rotation',function(){
     $raw='{"id":"evt_fixture"}';$secret='whsec_fixture';$now=time();$signature=hash_hmac('sha256',$now.'.'.$raw,$secret);
     ok(verifyStripeSignature($raw,"t=$now,v1=$signature",$secret,$now));
