@@ -6,7 +6,7 @@ require_once __DIR__ . '/core.php';
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if (rtrim((string)$path, '/') === '/api/weather') { require_once __DIR__.'/weather.php'; weatherEndpoint(); }
-if (!in_array($path, ['/api/inquiries','/api/studio/inquiries','/api/studio/session','/api/studio/quotes','/api/studio/meals','/api/meals/config','/api/meals/checkout','/api/meals/order','/api/payments/quote','/api/payments/checkout','/api/payments/webhook'], true)) reply(['error'=>'Not found'], 404);
+if (!in_array($path, ['/api/inquiries','/api/reviews','/api/reviews/photo','/api/studio/reviews','/api/studio/inquiries','/api/studio/session','/api/studio/quotes','/api/studio/meals','/api/meals/config','/api/meals/checkout','/api/meals/order','/api/payments/quote','/api/payments/checkout','/api/payments/webhook'], true)) reply(['error'=>'Not found'], 404);
 
 try {
     umask(0077);
@@ -36,11 +36,15 @@ try {
     paymentSchema($db);
     require_once __DIR__ . '/meals.php';
     mealSchema($db);
+    require_once __DIR__ . '/reviews.php';
+    reviewSchema($db);
     $mealConfig = mealConfig($private);
     $stripeConfig = paymentConfig($private);
     if (str_starts_with($path, '/api/meals/')) publicMealRequest($db, $mealConfig, $stripeConfig, $path, $salt);
     if ($path === '/api/payments/webhook') paymentWebhook($db, $stripeConfig);
     if (str_starts_with($path, '/api/payments/')) publicPaymentRequest($db, $stripeConfig, $path, $salt);
+
+    if (str_starts_with($path, '/api/reviews')) publicReviewRequest($db, $config, $path, $method, $salt);
 
     if ($path === '/api/inquiries') {
         if ($method !== 'POST') {header('Allow: POST'); reply(['error'=>'Method not allowed'],405);}
@@ -98,6 +102,7 @@ try {
         reply(['authenticated'=>true,'csrf'=>$_SESSION['csrf']]);
     }
     if (!ownerAuthenticated($ownerHash)) reply(['error'=>'Unauthorized'],403);
+    if ($path === '/api/studio/reviews') ownerReviewRequest($db, $method);
     if ($path === '/api/studio/meals') ownerMealRequest($db, $mealConfig, $stripeConfig, $method);
     if ($path === '/api/studio/quotes') ownerPaymentRequest($db, $stripeConfig, $method);
     if ($method === 'GET') {

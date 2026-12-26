@@ -13,6 +13,7 @@ await cp('php/core.php', `${root}/public_html/api/core.php`);
 await cp('php/payments.php', `${root}/public_html/api/payments.php`);
 await cp('php/weather.php', `${root}/public_html/api/weather.php`);
 await cp('php/meals.php', `${root}/public_html/api/meals.php`);
+await cp('php/reviews.php', `${root}/public_html/api/reviews.php`);
 await cp('php/delivery-map.php', `${root}/public_html/delivery-map.php`);
 await cp('public/delivery-map.js', `${root}/public_html/delivery-map.js`);
 await cp('php/site.htaccess', `${root}/public_html/.htaccess`);

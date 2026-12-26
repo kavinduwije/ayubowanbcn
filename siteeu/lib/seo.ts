@@ -1,9 +1,10 @@
 import { experienceDuration, experiences, type Experience } from "./experiences.ts";
 import { faqs, travelNotes } from "./travel-notes.ts";
 import { guidesReviewedAt, relatedGuideSlugs, travelGuides } from "./travel-guides.ts";
+import { tipFaqs, travelTipsPath, travelTipsReviewedAt } from "./travel-tips.ts";
 import { localPath, siteConfig, textFor, type Locale } from "./site-config.ts";
 
-export const publicPaths = ["/", "/experiences", "/plan-your-trip", "/travel-notes", "/privacy", "/booking-terms", "/legal", ...experiences.map(x => `/experiences/${x.slug}`), ...travelNotes.map(x => `/travel-notes/${x.slug}`), ...travelGuides.map(x => `/${x.slug}`)];
+export const publicPaths = ["/", "/experiences", "/plan-your-trip", "/travel-notes", "/spain-travel-tips", "/reviews", "/privacy", "/booking-terms", "/legal", ...experiences.map(x => `/experiences/${x.slug}`), ...travelNotes.map(x => `/travel-notes/${x.slug}`), ...travelGuides.map(x => `/${x.slug}`)];
 export function canonicalUrl(path: string, locale: Locale = "en") {
   return `${siteConfig.url}${localPath(path.replace(/\/$/, "") || "/", locale).replace(/\/?$/, "/")}`;
 }
@@ -27,6 +28,14 @@ const sectionCopy: Record<string, { en: [string, string]; es: [string, string] }
   "/travel-notes": {
     en: ["Barcelona Travel Guides & Local Notes", "Practical Barcelona guides for Sri Lankan travellers, familiar food, first days in the city and slower local discoveries from Ayubowan Barcelona."],
     es: ["Guías y consejos locales de Barcelona", "Guías de Barcelona para viajeros de Sri Lanka, sabores familiares, primeros días en la ciudad y descubrimientos tranquilos de Ayubowan Barcelona."],
+  },
+  "/spain-travel-tips": {
+    en: ["Spain Travel Tips: How to Travel Safely", "Spain travel tips for a safe trip: avoid pickpockets and scams, read beach flags, stay cool, save 112 and know what to do if something goes wrong."],
+    es: ["Consejos para viajar seguro por España", "Consejos para viajar seguro por España: evita hurtos y estafas, entiende las banderas de la playa, guarda el 112 y aprende qué hacer si algo sale mal."],
+  },
+  "/reviews": {
+    en: ["Traveller Reviews", "Read reviews from travellers who explored Barcelona with Ayubowan Barcelona, and share your own experience with a profile picture or your initials."],
+    es: ["Reseñas de viajeros", "Lee reseñas de quienes descubrieron Barcelona con Ayubowan Barcelona y comparte tu propia experiencia con una foto de perfil o tus iniciales."],
   },
   "/privacy": {
     en: ["Privacy Notice", "How Ayubowan Barcelona handles travel enquiries, personal data, optional Google Analytics and Meta advertising, cookie choices and your privacy requests."],
@@ -208,11 +217,12 @@ export function structuredData(path: string, locale: Locale) {
     graph[2].dateModified = guide.reviewedAt ?? guidesReviewedAt;
     graph[2].relatedLink = (relatedGuideSlugs[guide.slug] ?? []).map(slug => canonicalUrl(`/${slug}`, locale));
   }
+  if (path === travelTipsPath) graph[2].dateModified = travelTipsReviewedAt;
   const listed = path === "/experiences" ? experiences : path === "/" ? experiences.filter(item => item.category === "multi-day") : [];
   if (listed.length) {
     graph.push({ "@type": "ItemList", "@id": `${url}#experiences`, name: path === "/" ? textFor(locale, "Multi-day Barcelona itineraries", "Itinerarios de varios días en Barcelona") : textFor(locale, "Private Barcelona experiences", "Experiencias privadas en Barcelona"), numberOfItems: listed.length, itemListElement: listed.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: experienceName(item, locale), url: canonicalUrl(`/experiences/${item.slug}`, locale) })) });
   }
-  const questions = guide?.faqs.map(faq => [faq.question[locale], faq.answer[locale]]) ?? (experience ? experienceFaqs(experience, locale) : ["/", "/experiences"].includes(path) ? faqs.map(faq => faq[locale]) : []);
+  const questions = guide?.faqs.map(faq => [faq.question[locale], faq.answer[locale]]) ?? (experience ? experienceFaqs(experience, locale) : path === travelTipsPath ? tipFaqs[locale] : ["/", "/experiences"].includes(path) ? faqs.map(faq => faq[locale]) : []);
   if (questions.length) {
     graph.push({ "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: locale, isPartOf: { "@id": pageId }, mainEntity: questions.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) });
     graph[2].hasPart = { "@id": `${url}#faq` };

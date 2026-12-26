@@ -44,6 +44,8 @@ export function llmsText() {
     "## Travel notes",
     "",
     link("All travel guides and notes", "/travel-notes", pageDetails("/travel-notes", "en").description),
+    link("Spain travel tips", "/spain-travel-tips", pageDetails("/spain-travel-tips", "en").description),
+    link("Traveller reviews", "/reviews", pageDetails("/reviews", "en").description),
     ...travelNotes.map(note => link(note.title.en, `/travel-notes/${note.slug}`, note.description.en)),
     "",
     "## Planning and policies",

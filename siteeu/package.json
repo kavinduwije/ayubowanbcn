@@ -19,7 +19,8 @@
     "test:payments": "node --experimental-strip-types tests/payments.test.mjs",
     "test:payments:hosting": "node tests/payments-hosting.mjs",
     "meals:prepare": "node scripts/prepare-meals.mjs",
-    "test:meals": "node tests/meals.test.mjs"
+    "test:meals": "node tests/meals.test.mjs",
+    "test:reviews": "node --experimental-strip-types tests/reviews.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

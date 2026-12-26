@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HomePage, ExperiencesPage, ExperiencePage, PlanPage, NotesPage, NotePage, LegalPage } from "@/components/site-pages";
+import { HomePage, ExperiencesPage, ExperiencePage, PlanPage, NotesPage, NotePage, LegalPage, ReviewsPage } from "@/components/site-pages";
 import { findExperience } from "@/lib/experiences";
 import { travelNotes } from "@/lib/travel-notes";
 import { type Locale } from "@/lib/site-config";
+import { TravelTipsPage } from "./travel-tips-page";
 import { GuidePage } from "./guide-page";
 import { travelGuides } from "@/lib/travel-guides";
 import { publicPaths, canonicalUrl, languageAlternates, pageDetails, structuredData } from "@/lib/seo";
@@ -31,6 +32,8 @@ export default async function SitePage({params}:Props) {
   else if(path==="/experiences")page=<ExperiencesPage locale={locale}/>;
   else if(parts[0]==="experiences"&&parts.length===2){const experience=findExperience(parts[1]);if(!experience)notFound();page=<ExperiencePage experience={experience} locale={locale}/>;}
   else if(path==="/plan-your-trip")page=<PlanPage locale={locale} defaults={{}}/>;
+  else if(path==="/spain-travel-tips")page=<TravelTipsPage locale={locale}/>;
+  else if(path==="/reviews")page=<ReviewsPage locale={locale}/>;
   else if(path==="/travel-notes")page=<NotesPage locale={locale}/>;
   else if(parts[0]==="travel-notes"&&parts.length===2){const note=travelNotes.find((item)=>item.slug===parts[1]);if(!note)notFound();page=<NotePage note={note} locale={locale}/>;}
   else if(path==="/privacy"||path==="/booking-terms"||path==="/legal")page=<LegalPage type={path.slice(1) as "privacy"|"booking-terms"|"legal"} locale={locale}/>;

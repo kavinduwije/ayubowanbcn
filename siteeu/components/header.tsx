@@ -29,6 +29,8 @@ export function Header({ locale }: { locale: Locale }) {
   const nav = [
     ["/experiences", textFor(locale, "Our experiences", "Experiencias")],
     ["/travel-notes", textFor(locale, "Travel notes", "Notas de viaje")],
+    ["/spain-travel-tips", textFor(locale, "Spain Travel Tips", "Consejos de viaje")],
+    ["/reviews", textFor(locale, "Reviews", "Reseñas")],
     ["/#our-story", textFor(locale, "Our Story", "Nuestra historia")],
   ];
   return <header className="site-header">
