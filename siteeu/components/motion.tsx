@@ -18,6 +18,8 @@ const REVEAL_SELECTORS = [
   ".beyond-feature",
   ".steps > *",
   ".faq-intro",
+  ".contact-intro",
+  ".contact-section > .enquiry-form",
   ".faq-list details",
   ".experience-card",
   ".note-card",

@@ -1,0 +1,242 @@
+/* Phone readability: raises text that was under 12px on small screens (labels to 11px).
+   Generated from the rendered pages at 390px wide; loaded last so it overrides the same selectors. */
+@media (max-width: 700px) {
+.eyebrow{font-size:11px}
+.brand-location{font-size:11px}
+.header-cta, .language-button{font-size:12px}
+.hero .eyebrow{font-size:11px}
+.hero-location{font-size:11px}
+.hero-coordinates{font-size:11px}
+.quick-planner-heading small{font-size:12px}
+.quick-planner label > span{font-size:12px}
+.quick-planner input, .quick-planner select{font-size:12px}
+.quick-planner .button{font-size:12px}
+.welcome-strip > span{font-size:12px}
+.image-tag{font-size:11px}
+.card-meta{font-size:11px}
+.card-details > p{font-size:12px}
+.card-bottom{font-size:12px}
+.card-bottom small{font-size:12px}
+.pricing-footnote{font-size:12px}
+.image-caption{font-size:11px}
+.welcome-note > p{font-size:12px}
+.story-promises p{font-size:12px}
+.beyond-content .button{font-size:12px}
+.beyond-label{font-size:11px}
+.steps p{font-size:12px}
+.note-meta{font-size:11px}
+.note-card p{font-size:12px}
+.note-card .text-link{font-size:12px}
+.faq-intro .text-link, .faq-intro > p{font-size:12px}
+.faq-list details p{font-size:12px}
+.footer-invite .eyebrow{font-size:11px}
+.footer-invite p{font-size:12px}
+.footer-invite .text-link{font-size:12px}
+.footer-main p{font-size:12px}
+.footer-main h3{font-size:12px}
+.footer-main > div:not(.footer-brand) > a{font-size:12px}
+.location-line{font-size:11px}
+.footer-bottom{font-size:12px}
+.intro-stamp > span{font-size:11px}
+.filter{font-size:12px}
+.result-count{font-size:12px}
+.breadcrumbs{font-size:12px}
+.detail-meta{font-size:12px}
+.intro-price > span{font-size:12px}
+.intro-price > small{font-size:12px}
+.small-note{font-size:12px}
+.inclusions p{font-size:12px}
+.detail-sidebar > .eyebrow{font-size:11px}
+.detail-sidebar > div{font-size:12px}
+.detail-sidebar strong{font-size:12px}
+.detail-sidebar > p{font-size:12px}
+.detail-sidebar .button{font-size:12px}
+.planner-progress > span{font-size:12px}
+.planner-progress b{font-size:12px}
+.form-intro{font-size:12px}
+.choice-copy strong{font-size:12px}
+.choice-copy small{font-size:12px}
+.choice-price small{font-size:12px}
+.form-grid label{font-size:12px}
+.form-grid input, .form-grid select, .form-grid textarea{font-size:12px}
+.optional{font-size:12px}
+.form-error{font-size:12px}
+.back-button, .consent{font-size:12px}
+.summary-top .eyebrow{font-size:11px}
+.summary-location{font-size:11px}
+.summary-items > div{font-size:12px}
+.summary-items small{font-size:12px}
+.summary-items p{font-size:12px}
+.summary-prices > div{font-size:12px}
+.summary-per-person{font-size:12px}
+.estimate-note{font-size:12px}
+.summary-assurance strong{font-size:12px}
+.summary-assurance span{font-size:12px}
+.reference-box > span{font-size:12px}
+.success-details{font-size:12px}
+.article-byline{font-size:12px}
+.legal-date{font-size:12px}
+.lead-header label{font-size:12px}
+.lead-meta{font-size:12px}
+.lead-card > p{font-size:12px}
+.lead-contact{font-size:12px}
+.lead-contact small{font-size:12px}
+.card-bottom, .card-bottom small{font-size:12px}
+.quick-planner > .button{font-size:12px}
+.heading-side{font-size:12px}
+.story-copy > p:not(.story-lead), .story-promises h3{font-size:12px}
+.footer-invite .button{font-size:12px}
+.intro-price .button{font-size:12px}
+.hero .button{font-size:12px}
+.text-link{font-size:12px}
+.beyond-content .eyebrow{font-size:11px}
+.beyond-content p{font-size:12px}
+.faq-intro > p{font-size:12px}
+.faq-list summary{font-size:12px}
+.footer-welcome{font-size:12px}
+.intro-price > .button{font-size:12px}
+.itinerary p{font-size:12px}
+.inclusions h3{font-size:12px}
+.detail-sidebar .button, .detail-sidebar strong, .detail-sidebar > div{font-size:12px}
+.form-grid select{font-size:12px}
+.form-grid textarea{font-size:12px}
+.form-next{font-size:12px}
+.summary-items > div, .summary-prices > div{font-size:12px}
+.estimate-note, .summary-per-person{font-size:12px}
+.legal-page p:not(.legal-date){font-size:12px}
+.studio-header > a:last-child{font-size:12px}
+.lead-header select{font-size:12px}
+.guide-header .article-byline{font-size:12px}
+.guide-figure figcaption{font-size:12px}
+.guide-contents nav > a{font-size:12px}
+.guide-contents .button{font-size:12px}
+.guide-links a{font-size:12px}
+.guide-sources li{font-size:12px}
+.whatsapp-tooltip-copy > span{font-size:12px}
+.choice-price.choice-quote{font-size:12px}
+.photo-credit{font-size:12px}
+.planning-links a{font-size:12px}
+.hero-socials-label{font-size:12px}
+.hero-social-tooltip{font-size:12px}
+.hero .hero-email-dialog .eyebrow{font-size:11px}
+.cookie-consent .eyebrow{font-size:11px}
+.cookie-privacy-link{font-size:12px}
+.cookie-consent p.cookie-choice-status{font-size:12px}
+.cookie-preferences small{font-size:12px}
+.cookie-consent-actions button{font-size:12px}
+.payment-summary .small-note{font-size:12px}
+.payment-help .text-link{font-size:12px}
+.payment-footer{font-size:12px}
+.quote-form > p{font-size:12px}
+.quote-form label, .quote-link-label{font-size:12px}
+.quote-form .consent{font-size:12px}
+.quote-actions .button, .quote-form .button{font-size:12px}
+.owner-quote > p{font-size:12px}
+.owner-quote > .text-link{font-size:12px}
+.quote-actions{font-size:12px}
+.quote-actions .text-link{font-size:12px}
+.payment-badge{font-size:11px}
+.payment-page .studio-header > a:last-child{font-size:12px}
+.quote-link-label input{font-size:12px}
+.ticket-guide-heading .eyebrow{font-size:11px}
+.ticket-price > span{font-size:12px}
+.inclusions .ticket-option p{font-size:12px}
+.ticket-option a{font-size:12px}
+.inclusions .ticket-guide-reviewed{font-size:12px}
+.transport-guide-heading .eyebrow{font-size:11px}
+.transport-recommended-chip{font-size:12px}
+.transport-unit{font-size:12px}
+.inclusions .transport-option p{font-size:12px}
+.transport-option a{font-size:12px}
+.inclusions .transport-route-note{font-size:12px}
+.private-transport-top{font-size:12px}
+.private-transport-price{font-size:12px}
+.private-transport-prompts span{font-size:12px}
+.inclusions .private-transport-card .private-transport-reassurance{font-size:12px}
+.inclusions .private-transport-card .private-transport-terms{font-size:12px}
+.inclusions .transport-reviewed{font-size:12px}
+.weather-city{font-size:12px}
+.weather-unit{font-size:12px}
+.weather-panel > p:not(.weather-panel-temperature){font-size:12px}
+.weather-panel dl{font-size:12px}
+.weather-forecast-link{font-size:12px}
+.weather-panel .weather-attribution{font-size:12px}
+.guide-start-grid a{font-size:12px}
+.guide-body .guide-editorial{font-size:12px}
+.story-photo-credit{font-size:12px}
+.hero-image-note{font-size:12px}
+.photo-carousel-caption small{font-size:12px}
+.beach-map-heading > button{font-size:12px}
+.beach-map-source small{font-size:12px}
+.story-photo .photo-carousel-caption{font-size:12px}
+.beach-map-picker button{font-size:12px}
+.quote-draft-text-label{font-size:12px}
+.quote-field-hint{font-size:12px}
+.meal-promises span{font-size:12px}
+.meal-price-card > span{font-size:12px}
+.meal-price-card > p, .meal-price-card > small{font-size:12px}
+.meal-price-card .button{font-size:12px}
+.meal-step-number{font-size:11px}
+.meal-line legend{font-size:12px}
+.meal-meat-options label{font-size:12px}
+.meal-form label:not(.consent), .meal-settings form > label:not(.consent){font-size:12px}
+.meal-add, .meal-map-actions > button{font-size:12px}
+.meal-location p, .meal-location > small{font-size:12px}
+.meal-pin-confirm > small{font-size:12px}
+.meal-pin-confirm .text-link{font-size:12px}
+.meal-checkout-summary dl > div{font-size:12px}
+.meal-checkout-summary .small-note{font-size:12px}
+.meal-delivery-promise small{font-size:12px}
+.meal-allergens p{font-size:12px}
+.meal-allergens a{font-size:12px}
+.meal-terms summary{font-size:12px}
+.meal-terms p{font-size:12px}
+.meal-checkout-summary .consent{font-size:12px}
+.meal-checkout-summary > .button{font-size:12px}
+.meal-availability, .meal-test-note{font-size:12px}
+.meal-confirm-line > small{font-size:12px}
+.meal-arrival small, .meal-arrival span{font-size:12px}
+.meal-settings summary > span{font-size:12px}
+.meal-admin-status span{font-size:12px}
+.meal-admin-list .lead-card > small{font-size:12px}
+.meal-form-heading .eyebrow{font-size:11px}
+.multi-day-tags > span{font-size:12px}
+.card-package-price small{font-size:12px}
+.card-package-price em{font-size:12px}
+.economy-tips{font-size:12px}
+.contact-promises span{font-size:12px}
+.detail-enquire-link{font-size:12px}
+.enquiry-heading .eyebrow{font-size:11px}
+.enquiry-field{font-size:12px}
+.enquiry-dates legend{font-size:12px}
+.enquiry-field-error{font-size:12px}
+.enquiry-field-error::before{font-size:12px}
+.enquiry-toggle button{font-size:12px}
+.enquiry-date-pair small{font-size:12px}
+.enquiry-check{font-size:12px}
+.enquiry-reassurance{font-size:12px}
+.enquiry-fallback{font-size:12px}
+.guide-host-block .eyebrow{font-size:11px}
+.guide-host-links a{font-size:12px}
+#our-story .story-photo .photo-carousel-caption{font-size:12px}
+.brand-location, .eyebrow{font-size:11px}
+.hero .eyebrow, .hero-coordinates, .hero-location, .quick-planner label > span, .quick-planner-heading small{font-size:11px}
+.card-meta, .image-tag{font-size:11px}
+.footer-bottom, .intro-stamp > span, .location-line{font-size:11px}
+.intro-price > small, .small-note{font-size:12px}
+.choice-copy small, .choice-price small, .form-grid label{font-size:12px}
+.summary-location, .summary-top .eyebrow{font-size:11px}
+.article-byline, .lead-header label, .lead-meta, .legal-date{font-size:12px}
+.card-bottom, .card-bottom small, .lead-contact small{font-size:12px}
+.estimate-note, .legal-page p:not(.legal-date), .summary-per-person{font-size:12px}
+.guide-figure figcaption, .guide-header .article-byline{font-size:12px}
+.cookie-consent .eyebrow, .hero .hero-email-dialog .eyebrow{font-size:11px}
+.quote-link-label input, .ticket-guide-heading .eyebrow{font-size:11px}
+.transport-guide-heading .eyebrow, .transport-recommended-chip{font-size:11px}
+.beach-map-source small, .story-photo .photo-carousel-caption{font-size:12px}
+.meal-form label:not(.consent), .meal-meat-options label, .meal-settings form > label:not(.consent){font-size:12px}
+.meal-location p, .meal-location > small, .meal-pin-confirm > small{font-size:12px}
+.meal-checkout-summary .small-note, .meal-delivery-promise small{font-size:12px}
+.meal-arrival small, .meal-arrival span, .meal-confirm-line > small{font-size:12px}
+.card-package-price small, .meal-admin-list .lead-card > small, .meal-form-heading .eyebrow, .multi-day-tags > span{font-size:11px}
+}

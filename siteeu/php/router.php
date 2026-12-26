@@ -56,7 +56,7 @@ try {
         rateLimit($db, 'enquiry', $salt, 5, 3600);
         $reference = 'AYB-' . strtoupper(bin2hex(random_bytes(6)));
         $query = $db->prepare('INSERT INTO inquiries (id,request_id,name,email,phone,travel_date,guests,language,vehicle,experiences,message,estimate_eur,locale,consent_version,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(request_id) DO NOTHING');
-        $query->execute([$reference,$data['requestId'],$data['name'],$data['email'],$data['phone'],$data['date'],$data['guests'],$data['language'],$data['vehicle'],json_encode($data['experiences'],JSON_THROW_ON_ERROR),$data['message'],estimate($data,$catalog),$data['locale'],'2026-10-14-v1',gmdate('Y-m-d\TH:i:s\Z')]);
+        $query->execute([$reference,$data['requestId'],$data['name'],$data['email'],$data['phone'],$data['travelDate'],$data['guests'],$data['language'],$data['vehicle'],json_encode($data['experiences'],JSON_THROW_ON_ERROR),$data['message'],estimate($data,$catalog),$data['locale'],'2026-10-14-v1',gmdate('Y-m-d\TH:i:s\Z')]);
         $created = $query->rowCount() === 1;
         if (!$created) {
             $find->execute([$data['requestId']]); $reference = $find->fetchColumn(); $find->closeCursor();
@@ -66,7 +66,8 @@ try {
         if ($created && !empty($config['resend_api_key']) && !empty($config['booking_email']) && !empty($config['email_from'])) {
             $notification = 'failed';
             try {
-                $payload = ['from'=>$config['email_from'],'to'=>[$config['booking_email']],'reply_to'=>$data['email'],'subject'=>'New travel enquiry ' . $reference,'text'=>"Reference: $reference\nName: {$data['name']}\nEmail: {$data['email']}\nDate: {$data['date']}\nGuests: {$data['guests']}\nLanguage: {$data['language']}\nPhone: {$data['phone']}\nExperiences: " . implode(', ',$data['experiences']) . "\n\n" . $data['message']];
+                $payload = ['from'=>$config['email_from'],'to'=>[$config['booking_email']],'subject'=>'New travel enquiry ' . $reference,'text'=>"Reference: $reference\nName: {$data['name']}\nEmail: " . ($data['email'] ?: '-') . "\nPhone / WhatsApp: " . ($data['phone'] ?: '-') . "\nDates: {$data['travelDate']}\nGuests: {$data['guests']}\nLanguage: {$data['language']}\nExperiences: " . ($data['experiences'] ? implode(', ',$data['experiences']) : 'Not sure yet') . "\nForm: " . ($data['source'] ?: 'planner') . "\n\n" . $data['message']];
+                if ($data['email'] !== '') $payload['reply_to'] = $data['email'];
                 $curl = curl_init('https://api.resend.com/emails');
                 curl_setopt_array($curl,[CURLOPT_POST=>true,CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>8,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_HTTPHEADER=>['Authorization: Bearer ' . $config['resend_api_key'],'Content-Type: application/json','Idempotency-Key: enquiry/' . $reference],CURLOPT_POSTFIELDS=>json_encode($payload,JSON_THROW_ON_ERROR)]);
                 curl_exec($curl); $status = curl_getinfo($curl,CURLINFO_RESPONSE_CODE); curl_close($curl);

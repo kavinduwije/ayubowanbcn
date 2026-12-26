@@ -43,35 +43,58 @@ function validText(array $data, string $key, int $min, int $max, string $default
     return $value;
 }
 function normaliseInquiry(array $data, array $catalog): array {
-    $keys = ['name','email','phone','date','guests','language','vehicle','experiences','message','consent','locale','website','requestId'];
+    // dateTo/flexible/source come from the quick on-page enquiry form; the planner omits them.
+    $keys = ['name','email','phone','date','dateTo','flexible','source','guests','language','vehicle','experiences','message','consent','locale','website','requestId'];
     if (array_diff(array_keys($data), $keys)) throw new InvalidArgumentException('Unexpected fields');
     $data['name'] = validText($data, 'name', 2, 100);
-    $data['email'] = validText($data, 'email', 3, 254);
-    if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Invalid email');
+    $data['email'] = validText($data, 'email', 0, 254);
+    if ($data['email'] !== '' && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Invalid email');
     $data['phone'] = validText($data, 'phone', 0, 32);
     if (!preg_match('/^[+\d\s()\-]*$/D', $data['phone'])) throw new InvalidArgumentException('Invalid phone');
+    $digits = strlen(preg_replace('/\D/', '', $data['phone']));
+    if ($data['phone'] !== '' && ($digits < 7 || $digits > 15)) throw new InvalidArgumentException('Invalid phone');
+    // At least one way to reply: an email, or a WhatsApp/phone number.
+    if ($data['email'] === '' && $data['phone'] === '') throw new InvalidArgumentException('No contact method');
+    $data['source'] = validText($data, 'source', 0, 30);
+    if (!preg_match('/^[a-z_]*$/D', $data['source'])) throw new InvalidArgumentException('Invalid source');
+    $flexible = $data['flexible'] ?? false;
+    if (!is_bool($flexible)) throw new InvalidArgumentException('Invalid flexible flag');
+    $data['flexible'] = $flexible;
     $data['message'] = validText($data, 'message', 0, 2500);
     $data['website'] = validText($data, 'website', 0, 200);
     if ($data['website'] !== '') throw new InvalidArgumentException('Spam');
     $date = $data['date'] ?? '';
-    if (!is_string($date) || !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date)) throw new InvalidArgumentException('Invalid date');
-    $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date, new DateTimeZone('UTC'));
-    if (!$parsed || $parsed->format('Y-m-d') !== $date || $date < gmdate('Y-m-d')) throw new InvalidArgumentException('Past or impossible date');
+    if (!is_string($date)) throw new InvalidArgumentException('Invalid date');
+    if ($date === '' && !$flexible) throw new InvalidArgumentException('Missing date');
+    if ($date !== '') validFutureDate($date);
+    $dateTo = $data['dateTo'] ?? '';
+    if (!is_string($dateTo)) throw new InvalidArgumentException('Invalid end date');
+    if ($dateTo !== '') { if ($date === '') throw new InvalidArgumentException('End without start'); validFutureDate($dateTo); if ($dateTo < $date) throw new InvalidArgumentException('End before start'); }
+    $data['dateTo'] = $dateTo;
+    // Stored in the existing travel_date text column; no schema migration needed.
+    $data['travelDate'] = $date === '' ? 'Flexible' : ($dateTo !== '' && $dateTo !== $date ? "$date to $dateTo" : $date) . ($flexible ? ' (flexible)' : '');
     if (!is_int($data['guests'] ?? null) || $data['guests'] < 1 || $data['guests'] > 20) throw new InvalidArgumentException('Invalid group');
     if (!in_array($data['language'] ?? null, ['English','Sinhala','Tamil','Spanish'], true)) throw new InvalidArgumentException('Invalid language');
     if (!in_array($data['vehicle'] ?? null, ['walking','sedan','van'], true)) throw new InvalidArgumentException('Invalid vehicle');
     if (($data['vehicle'] === 'sedan' && $data['guests'] > 3) || ($data['vehicle'] === 'van' && $data['guests'] > 7)) throw new InvalidArgumentException('Vehicle capacity');
     $choices = $data['experiences'] ?? null;
-    if (!is_array($choices) || !array_is_list($choices) || count($choices) < 1 || count($choices) > count($catalog)) throw new InvalidArgumentException('Invalid choices');
+    // The quick enquiry form may send no experience ("not sure yet"); the planner always sends at least one.
+    if (!is_array($choices) || !array_is_list($choices) || count($choices) > count($catalog) || (count($choices) < 1 && $data['source'] === '')) throw new InvalidArgumentException('Invalid choices');
     foreach ($choices as $slug) if (!is_string($slug) || !isset($catalog[$slug])) throw new InvalidArgumentException('Unknown experience');
     if (count(array_unique($choices)) !== count($choices)) throw new InvalidArgumentException('Duplicate experiences');
     if (($data['consent'] ?? null) !== true || !in_array($data['locale'] ?? null, ['en','es'], true)) throw new InvalidArgumentException('Invalid consent or locale');
     if (!is_string($data['requestId'] ?? null) || !preg_match('/^[a-f\d]{8}-[a-f\d]{4}-[1-8][a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/iD', $data['requestId'])) throw new InvalidArgumentException('Invalid request ID');
     return $data;
 }
+function validFutureDate(string $date): void {
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date)) throw new InvalidArgumentException('Invalid date');
+    $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date, new DateTimeZone('UTC'));
+    if (!$parsed || $parsed->format('Y-m-d') !== $date || $date < gmdate('Y-m-d')) throw new InvalidArgumentException('Past or impossible date');
+}
 function estimate(array $data, array $catalog): int {
     // -1 means a quote is required in the existing NOT NULL integer column.
     // Keep the production schema and earlier enquiries intact; never show it as EUR.
+    if (!$data['experiences']) return -1;
     foreach ($data['experiences'] as $slug) {
         if ($catalog[$slug]['price'] === null && empty($catalog[$slug]['package'])) return -1;
     }

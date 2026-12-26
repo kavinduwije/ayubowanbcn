@@ -162,6 +162,8 @@ function createCheckout(PDO $db, array $config, array $quote): array {
             'line_items'=>[['quantity'=>1,'price_data'=>['currency'=>'eur','unit_amount'=>(int)$quote['amount_cents'],'product_data'=>['name'=>$quote['title'],'description'=>'Full agreed booking price. Quote ' . $quote['id'] . '. Seller: TIPSTOTRIP TECHNOLOGIES S.L.']]]],
             'metadata'=>['quote_id'=>$quote['id'],'terms_version'=>$quote['terms_version']],
             'payment_intent_data'=>['receipt_email'=>$quote['email'],'metadata'=>['quote_id'=>$quote['id'],'terms_version'=>$quote['terms_version']]]];
+        // WhatsApp-only enquiries have no email: let Stripe Checkout collect it instead.
+        if (($quote['email'] ?? '') === '') { unset($data['customer_email'], $data['payment_intent_data']['receipt_email']); }
         $session = stripeApi($config, 'POST', '/checkout/sessions', $data, 'ayubowan/quote/' . $quote['id'] . '/' . $generation);
         if (!validStripeSession($config,$quote,$session) || !preg_match('/^cs_(?:test_|live_)?[a-zA-Z0-9]+$/D',$session['id'] ?? '') || !preg_match('#^https://checkout\.stripe\.com/[^\s]+$#D',$session['url'] ?? '')) throw new RuntimeException('Invalid checkout response');
         $db->prepare('INSERT INTO payment_sessions (id,quote_id,generation,url,expires_at) VALUES (?,?,?,?,?)')->execute([$session['id'],$quote['id'],$generation,$session['url'],$session['expires_at']]);

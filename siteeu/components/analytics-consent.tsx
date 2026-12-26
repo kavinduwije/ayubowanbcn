@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { localPath, type Locale, siteConfig, textFor } from "@/lib/site-config";
 import {
   ANALYTICS_CONSENT_KEY, disableAnalytics, enableAnalytics, readAnalyticsConsent,
-  refreshAnalyticsConsent, saveAnalyticsConsent, trackAnalyticsEvent, validMeasurementId,
+  refreshAnalyticsConsent, saveAnalyticsConsent, validMeasurementId,
+  contactEventName, contactLinkMethod, linkLocation, trackEvent,
 } from "@/lib/analytics";
 import {
   MARKETING_CONSENT_KEY, disableMetaPixel, enableMetaPixel, readMarketingConsent,
@@ -38,14 +39,16 @@ export function AnalyticsConsent({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (!configured) return;
     const clicks = (event: MouseEvent) => {
-      const link = event.target instanceof Element ? event.target.closest("a") : null;
-      if (!link) return;
-      const url = new URL(link.href, window.location.origin);
-      if (url.hostname === "wa.me") {
-        trackAnalyticsEvent("whatsapp_click", locale);
-        trackMetaEvent("Contact", { method: "whatsapp" });
-      } else if (url.protocol === "mailto:") trackMetaEvent("Contact", { method: "email" });
-      else if (url.protocol === "tel:") trackMetaEvent("Contact", { method: "phone" });
+      try {
+        const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+        if (!link) return;
+        const method = contactLinkMethod(link.getAttribute("href") ?? "", window.location.href);
+        if (!method) return;
+        // One delegated listener catches every current and future WhatsApp/email/phone link.
+        // Beacon transport lets the hit survive mailto:/tel: hand-offs and same-tab navigation.
+        trackEvent(contactEventName[method], { link_location: linkLocation(link), language: locale, contact_method: method }, { beacon: true });
+        trackMetaEvent("Contact", { method });
+      } catch { /* Never block the click. */ }
     };
     const changed = (event: StorageEvent) => {
       if (![ANALYTICS_CONSENT_KEY, MARKETING_CONSENT_KEY, null].includes(event.key)) return;

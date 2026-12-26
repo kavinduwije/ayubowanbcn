@@ -101,7 +101,7 @@ test("page changes are counted once and WhatsApp/lead events carry no enquiry da
     assert.equal(calls.filter(x => x[1] === "page_view").length, 2);
     for (const name of ["whatsapp_click", "generate_lead"]) {
       const event = calls.find(x => x[1] === name)[2];
-      assert.deepEqual(Object.keys(event).sort(), ["language", "page_location", "page_referrer", "page_title", "send_to"]);
+      assert.deepEqual(Object.keys(event).sort(), ["language", "page_location", "page_path", "page_referrer", "page_title", "send_to"]);
       assert.equal(event.language, "es");
       assert.doesNotMatch(JSON.stringify(event), /secret|name=|reference|email/);
     }
@@ -149,5 +149,62 @@ test("blocked preference storage allows an explicit choice for this page only", 
     a.enableAnalytics("G-TESTING001"); assert.equal(scripts.length, 0);
     a.saveAnalyticsConsent(true); a.enableAnalytics("G-TESTING001"); assert.equal(scripts.length, 1);
     a.refreshAnalyticsConsent(); assert.equal(a.readAnalyticsConsent(), null);
+  });
+});
+
+test("trackEvent sends contact/lead events with safe params, beacon transport and no personal data", async () => {
+  await fixture(({ analytics: a, events }) => {
+    a.trackEvent("email_click", { link_location: "footer" });
+    assert.equal(events().length, 0, "nothing before consent");
+    a.saveAnalyticsConsent(true); a.enableAnalytics("G-TESTING001");
+    a.trackEvent("email_click", { link_location: "footer", language: "en", contact_method: "email" }, { beacon: true });
+    a.trackEvent("generate_lead", { form_location: "experience_page", experience: "montserrat", group_size: 4, flexible_dates: true,
+      email: "someone@example.com", phone: "+34 611 211 754", note: "call +34611211754", "Bad Key": "x", empty: "", nothing: undefined });
+    const calls = events().filter(x => x[0] === "event");
+    const click = calls.find(x => x[1] === "email_click")[2];
+    assert.equal(click.transport_type, "beacon");
+    assert.equal(click.link_location, "footer");
+    assert.equal(click.page_path, "/plan-your-trip/");
+    assert.equal(click.send_to, "G-TESTING001");
+    const lead = calls.find(x => x[1] === "generate_lead")[2];
+    assert.equal(lead.experience, "montserrat"); assert.equal(lead.group_size, 4); assert.equal(lead.flexible_dates, true);
+    assert.equal(lead.transport_type, undefined);
+    for (const key of ["email", "phone", "note", "Bad Key", "empty", "nothing"]) assert.equal(key in lead, false, key);
+    assert.doesNotMatch(JSON.stringify(calls), /someone@|611/);
+  });
+});
+
+test("trackEvent never throws, even if gtag fails", async () => {
+  await fixture(({ analytics: a }) => {
+    a.saveAnalyticsConsent(true); a.enableAnalytics("G-TESTING001");
+    window.gtag = () => { throw new Error("blocked by extension"); };
+    assert.doesNotThrow(() => a.trackEvent("whatsapp_click", { link_location: "footer" }));
+  });
+});
+
+test("contact links are classified for WhatsApp, email and phone only", async () => {
+  await fixture(({ analytics: a }) => {
+    const cases = {
+      "https://wa.me/34611211754?text=hi": "whatsapp", "https://api.whatsapp.com/send?phone=34611211754": "whatsapp",
+      "https://web.whatsapp.com/send": "whatsapp", "whatsapp://send?phone=1": "whatsapp",
+      "mailto:hola@ayubowanbarcelona.es?subject=x": "email", "tel:+34611211754": "phone",
+      "/plan-your-trip": null, "https://www.instagram.com/ayubowanbarcelona/": null, "https://evilwa.me/": null, "": null,
+    };
+    for (const [href, method] of Object.entries(cases)) assert.equal(a.contactLinkMethod(href), method, href);
+    assert.deepEqual(a.contactEventName, { whatsapp: "whatsapp_click", email: "email_click", phone: "phone_click" });
+  });
+});
+
+test("link location prefers explicit tags, then landmarks", async () => {
+  await fixture(({ analytics: a }) => {
+    const el = (matches) => ({ closest: (selector) => {
+      const hit = matches[selector];
+      return hit ? { getAttribute: () => hit.attr, id: hit.id ?? "", classList: hit.classList ?? [] } : null;
+    } });
+    assert.equal(a.linkLocation(el({ "[data-track-location]": { attr: "experience_page" }, footer: {} })), "experience_page");
+    assert.equal(a.linkLocation(el({ ".whatsapp-float": {} })), "floating_button");
+    assert.equal(a.linkLocation(el({ footer: {} })), "footer");
+    assert.equal(a.linkLocation(el({ "section[id], section[class]": { id: "multi-day-itineraries" } })), "multi_day_itineraries");
+    assert.equal(a.linkLocation(el({})), "page");
   });
 });

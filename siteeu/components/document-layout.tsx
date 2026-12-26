@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site-config";
 import "@/app/globals.css";
 import "@/app/motion.css";
 import "@/app/story.css";
+import "@/app/mobile-type.css";
 import { Motion } from "@/components/motion";
 
 export const viewport: Viewport = { themeColor: "#8d153a" };

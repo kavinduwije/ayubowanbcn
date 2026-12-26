@@ -1,6 +1,6 @@
 import type { Locale } from "./site-config";
 import type { transportGuides } from "./transport-guides";
-import { multiDayItineraries } from "./multi-day-itineraries.ts";
+import { economyPackages, multiDayItineraries } from "./multi-day-itineraries.ts";
 
 export type Category = "city" | "day-trip" | "concierge" | "multi-day";
 type LocalisedCopy = Record<Locale, string>;
@@ -35,6 +35,8 @@ export type Experience = {
   days?: number;
   /** Fixed package price (hotel, breakfast, transport and guide); shown instead of a quote. */
   packagePrice?: PackagePrice;
+  /** Economy 3-day packages: the stay shown on tiles, plus the flyer tips. Listed in their own home section. */
+  economy?: { stay: LocalisedCopy; tips: LocalisedCopy[] };
   transport: keyof typeof transportGuides;
   image: string;
   imageAlt: string;
@@ -697,6 +699,7 @@ export const experiences: Experience[] = [
   },
 
   ...multiDayItineraries,
+  ...economyPackages,
 ];
 
 export function experienceDuration(experience: Experience, locale: Locale, short = false) {

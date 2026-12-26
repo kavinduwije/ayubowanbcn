@@ -69,6 +69,106 @@ const groupDays = {
   ],
 };
 
+// Economy 3-day packages (from the "Barcelona in 3 days · Economy package · Choose your stay" flyers) ----
+const eco = {
+  dormBunks: { src: "/images/eco-dorm-bunks.webp", alt: { en: "Bunk beds with bright bedding in a hostel dorm room", es: "Literas con ropa de cama de colores en un dormitorio de hostel" }, caption: { en: "Your stay · Hostel dorm bed (illustrative)", es: "Tu alojamiento · Cama en dormitorio (foto ilustrativa)" }, credit: { name: "Barnacles Budget Accommodation from Ireland / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Qsh_dorm_bunk_beds_(10943035686).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", note: resized } },
+  sagradaFacade: { src: "/images/eco-sagrada-facade.webp", alt: { en: "Sagrada Família’s spires above Carrer de Provença", es: "Las torres de la Sagrada Família sobre el carrer de Provença" }, caption: { en: "Day 1 · Sagrada Família at 9 AM", es: "Día 1 · Sagrada Família a las 9:00" }, credit: { name: "Enric / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:119_Bas%C3%ADlica_de_la_Sagrada_Fam%C3%ADlia_(Barcelona),_fa%C3%A7ana_del_c._Proven%C3%A7a.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", note: resized } },
+  ramblaEstudis: { src: "/images/eco-rambla-estudis.webp", alt: { en: "Plane trees and strolling crowds on La Rambla", es: "Plátanos y paseantes en La Rambla" }, caption: { en: "Day 1 · La Rambla", es: "Día 1 · La Rambla" }, credit: { name: "Txllxt TxllxT / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Barcelona_-_Rambla_dels_Estudis_-_View_NNW.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", note: resized } },
+  boqueriaStalls: { src: "/images/eco-boqueria-stalls.webp", alt: { en: "Fruit and deli stalls inside La Boqueria market", es: "Puestos de fruta y charcutería en el mercado de La Boqueria" }, caption: { en: "Day 1 · La Boqueria market", es: "Día 1 · Mercado de La Boqueria" }, credit: { name: "Matti Blume / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Boqueria,_Barcelona_(P1170752).jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", note: resized } },
+  barcelonetaSunset: { src: "/images/eco-barceloneta-sunset.webp", alt: { en: "Barceloneta beach at dusk, with the L’Estel Ferit sculpture", es: "La playa de la Barceloneta al anochecer, con la escultura L’Estel Ferit" }, caption: { en: "Day 2 · Barceloneta at sunset", es: "Día 2 · Barceloneta al atardecer" }, credit: { name: "subherwal from London, United Kingdom / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Sunset_at_L%27Estel_Ferit,_Barceloneta_(10380980254).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", note: resized } },
+  carrerBlai: { src: "/images/eco-carrer-blai.webp", alt: { en: "Terraces on Carrer de Blai in Poble-sec", es: "Terrazas en el carrer de Blai, Poble-sec" }, caption: { en: "Day 3 · Pintxos on Carrer de Blai", es: "Día 3 · Pintxos en el carrer de Blai" }, credit: { name: "Xavier Badia Castellà / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Blai_43.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", note: resized } },
+  privateRoom: { src: "/images/eco-private-room.webp", alt: { en: "A simple, bright private room with two beds pushed together", es: "Una habitación privada sencilla y luminosa con dos camas juntas" }, caption: { en: "Your stay · Private room (illustrative)", es: "Tu alojamiento · Habitación privada (foto ilustrativa)" }, credit: { name: "Shixart1985 / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Modern_double_bed_in_a_decorated_hotel_room.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", note: resized } },
+  batlloRoof: { src: "/images/eco-casa-batllo-roof.webp", alt: { en: "Casa Batlló’s dragon-scale roof on Passeig de Gràcia", es: "El tejado de escamas de dragón de la Casa Batlló en el Passeig de Gràcia" }, caption: { en: "Day 1 · Casa Batlló", es: "Día 1 · Casa Batlló" }, credit: { name: "Bernard Gagnon / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Casa_Batll%C3%B3_01.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", note: resized } },
+  pontDelBisbe: { src: "/images/eco-pont-del-bisbe.webp", alt: { en: "The neo-Gothic Pont del Bisbe over Carrer del Bisbe", es: "El puente neogótico del Pont del Bisbe sobre el carrer del Bisbe" }, caption: { en: "Day 1 · Gothic Quarter & Pont del Bisbe", es: "Día 1 · Barrio Gótico y Pont del Bisbe" }, credit: { name: "trolvag / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:PONT_del_CARRER_del_BISBE_-_panoramio.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", note: resized } },
+  guellBench: { src: "/images/eco-park-guell-bench.webp", alt: { en: "Park Güell’s mosaic bench and the city below", es: "El banco de mosaico del Park Güell y la ciudad a sus pies" }, caption: { en: "Day 2 · Park Güell, Gràcia", es: "Día 2 · Park Güell, Gràcia" }, credit: { name: "Jorge Franganillo / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Park_G%C3%BCell_-_50030738571.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", note: resized } },
+  montjuicWalls: { src: "/images/eco-montjuic-castle-walls.webp", alt: { en: "Montjuïc Castle’s walls and moat garden", es: "Las murallas y el jardín del foso del Castillo de Montjuïc" }, caption: { en: "Day 3 · Montjuïc Castle", es: "Día 3 · Castillo de Montjuïc" }, credit: { name: "C messier / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:%CE%9A%CE%AC%CF%83%CF%84%CF%81%CE%BF_%CE%9C%CE%BF%CE%BD%CE%B6%CE%BF%CF%85%CE%AF%CE%BA_3231_-_3233.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", note: resized } },
+  hotelRoom: { src: "/images/eco-hotel-room.webp", alt: { en: "A tidy hotel room with a double bed and bedside lamps", es: "Una habitación de hotel con cama doble y lámparas de noche" }, caption: { en: "Your stay · 2-star hotel room (illustrative)", es: "Tu alojamiento · Habitación de hotel de 2 estrellas (foto ilustrativa)" }, credit: { name: "Kurt Kaiser / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room_2.jpg", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", note: resized } },
+  hotelBreakfast: { src: "/images/eco-hotel-breakfast.webp", alt: { en: "A hotel breakfast of croissants and coffee", es: "Un desayuno de hotel con cruasanes y café" }, caption: { en: "Breakfast included (illustrative)", es: "Desayuno incluido (foto ilustrativa)" }, credit: { name: "Brigitte & Heinz / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:168_Petit-d%C3%A9jeuner_%C3%A0_l%27H%C3%B4tel_Lomipeau_(36686208780).jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", note: resized } },
+  milaCorner: { src: "/images/eco-casa-mila-corner.webp", alt: { en: "Casa Milà’s rippling stone façade on Passeig de Gràcia", es: "La ondulante fachada de piedra de la Casa Milà en el Passeig de Gràcia" }, caption: { en: "Day 1 · Casa Milà", es: "Día 1 · Casa Milà" }, credit: { name: "Yair Haklai / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Antoni_Gaud%C3%AD-Casa_Mil%C3%A0-Barcelona.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", note: resized } },
+  bornSquare: { src: "/images/eco-el-born-square.webp", alt: { en: "Café terraces on a square in El Born", es: "Terrazas en una plaza de El Born" }, caption: { en: "Day 1 · Tapas in El Born", es: "Día 1 · Tapas en El Born" }, credit: { name: "Jorge Franganillo / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Barcelona_El_Born_(50262879947).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", note: resized } },
+  arcAvenue: { src: "/images/eco-arc-de-triomf-avenue.webp", alt: { en: "The Arc de Triomf at the end of its palm-lined promenade", es: "El Arc de Triomf al final de su paseo de palmeras" }, caption: { en: "Day 2 · Arc de Triomf & Ciutadella", es: "Día 2 · Arc de Triomf y Ciutadella" }, credit: { name: "Daniel Kraft / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Barcelona_Arc_de_Triomf.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", note: resized } },
+  portVellMarina: { src: "/images/eco-port-vell-marina.webp", alt: { en: "Yachts in the Port Vell marina below Montjuïc", es: "Yates en la marina de Port Vell bajo Montjuïc" }, caption: { en: "Day 2 · Port Vell promenade", es: "Día 2 · Paseo de Port Vell" }, credit: { name: "Ad Meskens / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Barcelona_Port_Vell_2017_01.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", note: resized } },
+} satisfies Record<string, ExperiencePhoto>;
+const economyDays = {
+  en: [
+    { title: "Day 1 · Old Town & Gaudí Icons", description: day("Sagrada Família at 9 AM, then Passeig de Gràcia for Casa Milà and Casa Batlló.", "Plaça de Catalunya, La Rambla and La Boqueria market, then the Gothic Quarter: the Cathedral and Pont del Bisbe.", "Tapas in El Born.") },
+    { title: "Day 2 · Panoramic Views & Coastline", description: day("Park Güell in Gràcia.", "Arc de Triomf and Parc de la Ciutadella.", "Sunset on Barceloneta Beach, then the Port Vell waterfront promenade.") },
+    { title: "Day 3 · Montjuïc & Local Culture", description: day("Up Montjuïc Hill to Montjuïc Castle.", "Panoramic views over the port and the city from the castle and the hill.", "Pintxos dinner on Carrer de Blai, Poble-sec.") },
+  ],
+  es: [
+    { title: "Día 1 · Casco antiguo e iconos de Gaudí", description: day("Sagrada Família a las 9:00 y después Passeig de Gràcia, con la Casa Milà y la Casa Batlló.", "Plaça de Catalunya, La Rambla y el mercado de La Boqueria; después el Barrio Gótico: la catedral y el Pont del Bisbe.", "Tapas en El Born.", true) },
+    { title: "Día 2 · Vistas panorámicas y litoral", description: day("Park Güell, en Gràcia.", "Arc de Triomf y Parc de la Ciutadella.", "Puesta de sol en la playa de la Barceloneta y paseo marítimo de Port Vell.", true) },
+    { title: "Día 3 · Montjuïc y cultura local", description: day("Subida a la montaña de Montjuïc y al Castillo de Montjuïc.", "Vistas panorámicas del puerto y la ciudad desde el castillo y la montaña.", "Cena de pintxos en el Carrer de Blai, Poble-sec.", true) },
+  ],
+};
+export const economyTips = [
+  { en: "Book early for December", es: "Reserva con antelación para diciembre" },
+  { en: "Pack comfortable walking shoes", es: "Lleva calzado cómodo para caminar" },
+  { en: "T-casual covers Zone 1 metro, bus and tram journeys", es: "La T-casual cubre los trayectos de metro, bus y tranvía en la zona 1" },
+  { en: "Solo & FIT traveller friendly", es: "Ideal para viajeros solos e independientes (FIT)" },
+  { en: "Budget backpacker safe", es: "Seguro para mochileros con presupuesto ajustado" },
+];
+const economyExcluded = {
+  en: ["Attraction tickets (Sagrada Família, Casa Milà, Casa Batlló, Park Güell, Montjuïc Castle and others)", "Meals and drinks, including the tapas and pintxos evenings", "Flights and airport transfers", "Personal purchases"],
+  es: ["Entradas a los monumentos (Sagrada Família, Casa Milà, Casa Batlló, Park Güell, Castillo de Montjuïc y otros)", "Comidas y bebidas, incluidas las noches de tapas y pintxos", "Vuelos y traslados al aeropuerto", "Compras personales"],
+};
+const economyCopy = (tier: { en: string; es: string }, stay: { en: string; es: string }, nights: { en: string; es: string }, lead: { en: string; es: string }, bestFor: { en: string; es: string }) => ({
+  en: {
+    title: `Barcelona in 3 days · ${tier.en}`, eyebrow: `ECONOMY PACKAGE · ${tier.en.toUpperCase()}`,
+    description: `${lead.en} A guided three-day route through Gaudí icons, the old town, Park Güell, the coast and Montjuïc. T-casual card included.`,
+    intro: `Barcelona in 3 days, economy style: ${stay.en.toLowerCase()} for three nights, a T-casual travel card for Zone 1 public transport and a local travel guide on the itinerary days, following the same three-day route through Gaudí’s icons, the Gothic Quarter, Park Güell, Barceloneta and Montjuïc. Attraction tickets are not included, so you choose which ones to book. Solo travellers pay the same per-person price. We confirm your dates, accommodation, guide and final total in writing before you pay.`,
+    stops: economyDays.en,
+    included: [nights.en, "T-casual travel card for Zone 1 public transport", "Local travel guide on the three itinerary days", "The three-day route above, with timings planned around your dates", "Based on 2 sharing; solo travellers pay the same per-person price"],
+    excluded: economyExcluded.en,
+    pace: "Three full days on foot and public transport", bestFor: bestFor.en,
+  },
+  es: {
+    title: `Barcelona en 3 días · ${tier.es}`, eyebrow: `PAQUETE ECONÓMICO · ${tier.es.toUpperCase()}`,
+    description: `${lead.es} Una ruta guiada de tres días por los iconos de Gaudí, el casco antiguo, el Park Güell, la costa y Montjuïc. Tarjeta T-casual incluida.`,
+    intro: `Barcelona en 3 días en versión económica: ${stay.es.toLowerCase()} durante tres noches, una tarjeta T-casual para el transporte público de la zona 1 y un guía turístico local en los días del itinerario, con la misma ruta de tres días por los iconos de Gaudí, el Barrio Gótico, el Park Güell, la Barceloneta y Montjuïc. Las entradas no están incluidas, así que eliges cuáles reservar. Los viajeros solos pagan el mismo precio por persona. Confirmamos fechas, alojamiento, guía y total final por escrito antes del pago.`,
+    stops: economyDays.es,
+    included: [nights.es, "Tarjeta T-casual para el transporte público de la zona 1", "Guía turístico local en los tres días del itinerario", "La ruta de tres días, con horarios adaptados a tus fechas", "Precio basado en 2 personas; los viajeros solos pagan el mismo precio por persona"],
+    excluded: economyExcluded.es,
+    pace: "Tres días completos a pie y en transporte público", bestFor: bestFor.es,
+  },
+});
+const economyBasis = (stay: { en: string; es: string }) => ({
+  en: `Based on 2 sharing (solo travellers pay the same) · ${stay.en} · T-casual travel card included · local travel guide included · attraction tickets not included`,
+  es: `Basado en 2 personas (viajeros solos, mismo precio) · ${stay.es} · tarjeta T-casual incluida · guía turístico local incluido · entradas no incluidas`,
+});
+const economyStays = {
+  dorm: { en: "Hostel dorm bed", es: "Cama en dormitorio de hostel" },
+  room: { en: "Hostel private room or guesthouse", es: "Habitación privada en hostel o pensión" },
+  hotel: { en: "2-star hotel + breakfast", es: "Hotel de 2 estrellas + desayuno" },
+};
+/** Sorted low to high, as on the flyers. */
+export const economyPackages: Experience[] = [
+  {
+    slug: "barcelona-3-day-economy-dorm", category: "multi-day", transport: "city", price: null, hours: 24, days: 3,
+    packagePrice: { from: 199, unit: "person", basis: economyBasis({ en: "3 nights in a hostel dorm bed", es: "3 noches en cama de dormitorio" }) },
+    economy: { stay: economyStays.dorm, tips: economyTips },
+    image: eco.dormBunks.src, imageAlt: eco.dormBunks.alt.en,
+    gallery: [eco.dormBunks, eco.sagradaFacade, eco.ramblaEstudis, eco.boqueriaStalls, eco.barcelonetaSunset, eco.carrerBlai],
+    ...economyCopy({ en: "Super Economy", es: "Súper económico" }, economyStays.dorm, { en: "3 nights in a hostel dorm bed", es: "3 noches en cama de dormitorio de hostel" }, { en: "Tier 1, our lowest price: a hostel dorm bed.", es: "Nivel 1, nuestro precio más bajo: cama en dormitorio de hostel." }, { en: "Solo travellers, FIT travellers & budget backpackers", es: "Viajeros solos, viajeros independientes (FIT) y mochileros" }),
+  },
+  {
+    slug: "barcelona-3-day-economy-private-room", category: "multi-day", transport: "city", price: null, hours: 24, days: 3,
+    packagePrice: { from: 299, unit: "person", basis: economyBasis({ en: "3 nights in a private room", es: "3 noches en habitación privada" }) },
+    economy: { stay: economyStays.room, tips: economyTips },
+    image: eco.privateRoom.src, imageAlt: eco.privateRoom.alt.en,
+    gallery: [eco.privateRoom, eco.batlloRoof, eco.pontDelBisbe, eco.guellBench, eco.montjuicWalls],
+    ...economyCopy({ en: "Economy", es: "Económico" }, economyStays.room, { en: "3 nights in a private room (hostel or guesthouse)", es: "3 noches en habitación privada (hostel o pensión)" }, { en: "Tier 2: your own private room in a hostel or guesthouse.", es: "Nivel 2: habitación privada en un hostel o una pensión." }, { en: "Couples & friends on a budget who want their own room", es: "Parejas y amigos con presupuesto ajustado que quieren habitación propia" }),
+  },
+  {
+    slug: "barcelona-3-day-smart-budget-hotel", category: "multi-day", transport: "city", price: null, hours: 24, days: 3,
+    packagePrice: { from: 349, unit: "person", basis: economyBasis({ en: "3 nights in a 2-star hotel with breakfast", es: "3 noches en hotel de 2 estrellas con desayuno" }) },
+    economy: { stay: economyStays.hotel, tips: economyTips },
+    image: eco.hotelRoom.src, imageAlt: eco.hotelRoom.alt.en,
+    gallery: [eco.hotelRoom, eco.hotelBreakfast, eco.milaCorner, eco.bornSquare, eco.arcAvenue, eco.portVellMarina],
+    ...economyCopy({ en: "Smart Budget", es: "Presupuesto inteligente" }, economyStays.hotel, { en: "3 nights in a 2-star hotel with breakfast", es: "3 noches en hotel de 2 estrellas con desayuno" }, { en: "Tier 3: a 2-star hotel with breakfast each morning.", es: "Nivel 3: hotel de 2 estrellas con desayuno cada mañana." }, { en: "Travellers who want a hotel and breakfast at a budget price", es: "Viajeros que quieren hotel y desayuno a un precio ajustado" }),
+  },
+];
+
 export const multiDayItineraries: Experience[] = [
   {
     slug: "barcelona-3-day-itinerary", category: "multi-day", transport: "city", price: null, hours: 24, days: 3,

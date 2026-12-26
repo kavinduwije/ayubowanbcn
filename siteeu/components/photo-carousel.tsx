@@ -4,10 +4,11 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import useEmblaCarousel from "embla-carousel-react";
 import type { Locale } from "@/lib/site-config";
 import type { ExperiencePhoto } from "@/lib/experiences";
+import { cardSizes, srcSet } from "@/lib/images";
 
-export function PhotoCarousel({ photos, locale, label, className = "", children, href, priority = false }: {
+export function PhotoCarousel({ photos, locale, label, className = "", children, href, priority = false, eagerFirst = false, sizes = cardSizes }: {
   photos: ExperiencePhoto[]; locale: Locale; label: string; className?: string;
-  children?: ReactNode; href?: string; priority?: boolean;
+  children?: ReactNode; href?: string; priority?: boolean; eagerFirst?: boolean; sizes?: string;
 }) {
   const [viewport, api] = useEmblaCarousel({ loop: true });
   const root = useRef<HTMLDivElement>(null);
@@ -57,7 +58,7 @@ export function PhotoCarousel({ photos, locale, label, className = "", children,
     onKeyDown={event => { setKeyboardFocused(true); if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return; if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); event.key === "ArrowRight" ? api?.scrollNext() : api?.scrollPrev(); } }}>
     <div className="photo-carousel-viewport" ref={viewport}>
       <div className="photo-carousel-track">{photos.map((photo, i) => <div className="photo-carousel-slide" key={photo.src} role="group" aria-roledescription={t("slide", "diapositiva")} aria-label={`${i + 1} / ${photos.length}`} aria-hidden={i !== selected}>
-        {href ? <a href={href} tabIndex={-1} aria-hidden="true"><img src={photo.src} alt={photo.alt[locale]} width="1600" height="1000" loading="lazy" draggable="false" style={{ objectFit: photo.contain ? "contain" : "cover", objectPosition: photo.position || "center" }}/></a> : <img src={photo.src} alt={photo.alt[locale]} width="1600" height="1000" loading={priority && i === 0 ? "eager" : "lazy"} fetchPriority={priority && i === 0 ? "high" : "auto"} draggable="false" style={{ objectFit: photo.contain ? "contain" : "cover", objectPosition: photo.position || "center" }}/>}
+        {href ? <a href={href} tabIndex={-1} aria-hidden="true"><img src={photo.src} srcSet={srcSet(photo.src)} sizes={sizes} alt={photo.alt[locale]} width="1600" height="1000" loading="lazy" draggable="false" style={{ objectFit: photo.contain ? "contain" : "cover", objectPosition: photo.position || "center" }}/></a> : <img src={photo.src} srcSet={srcSet(photo.src)} sizes={sizes} alt={photo.alt[locale]} width="1600" height="1000" loading={(priority || eagerFirst) && i === 0 ? "eager" : "lazy"} fetchPriority={priority && i === 0 ? "high" : "auto"} draggable="false" style={{ objectFit: photo.contain ? "contain" : "cover", objectPosition: photo.position || "center" }}/>}
       </div>)}</div>
       <div className="photo-carousel-controls" role="group" aria-label={t("Choose an image", "Elegir una imagen")}>
         <div className="photo-carousel-dots">{photos.map((photo, i) => <button key={photo.src} type="button" aria-label={`${t("Show image", "Mostrar imagen")} ${i + 1}`} aria-current={selected === i ? "true" : undefined} onClick={() => { api?.scrollTo(i); setInteraction(value => value + 1); }}><span/></button>)}</div>

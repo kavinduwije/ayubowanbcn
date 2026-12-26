@@ -170,9 +170,9 @@ export const travelGuides: TravelGuide[] = [
   },
   {
     slug: "sri-lankan-travel-guides-barcelona", reviewedAt: "2026-10-17",
-    title: { en: "Sri Lankan Travel Guides in Barcelona", es: "Guías en Barcelona para viajeros de Sri Lanka" },
+    title: { en: "Barcelona Tours for Sri Lankans: Sinhala & Tamil Guides", es: "Tours en Barcelona para esrilanqueses: guías en cingalés y tamil" },
     navLabel: { en: "Sri Lankan travel guides", es: "Guías para viajeros de Sri Lanka" },
-    description: { en: "Looking for Sri Lankan travel guides in Barcelona? Request an experienced tour guide, Sinhala or Tamil, a private itinerary and a confirmed quote before payment.", es: "¿Buscas un guía en Barcelona para tu familia de Sri Lanka? Solicita cingalés o tamil, una ruta privada y un presupuesto confirmado antes de pagar." },
+    description: { en: "Barcelona tours for Sri Lankan travellers: request a Sinhala- or Tamil-speaking guide for the city tour, Gaudí or day trips, with a written quote first.", es: "Tours en Barcelona para viajeros de Sri Lanka: pide un guía privado que hable cingalés o tamil para la ciudad, Gaudí o excursiones, con presupuesto previo." },
     answer: { en: "Looking for a Sri Lankan travel guide in Barcelona for yourself or visiting family? Tell Ayubowan your dates, preferred language and interests. We help you request an experienced tour guide and confirm the named provider, language, itinerary and full price before you decide to book. Sinhala, Tamil, English and Spanish can be requested, subject to availability.", es: "¿Buscas un guía en Barcelona para ti o para familiares de Sri Lanka? Indica a Ayubowan las fechas, el idioma y los intereses. Te ayudamos a solicitar un guía turístico experimentado y confirmamos el proveedor, el idioma, la ruta y el precio total antes de reservar. Puedes solicitar cingalés, tamil, inglés o español, según disponibilidad." },
     image: "/images/barcelona.webp",
     imageAlt: { en: "Barcelona skyline with the Sagrada Família", es: "Vista de Barcelona con la Sagrada Família" },

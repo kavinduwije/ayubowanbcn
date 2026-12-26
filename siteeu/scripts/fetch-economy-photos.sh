@@ -1,0 +1,24 @@
+#!/bin/sh
+# Downloads the CC-licensed Wikimedia Commons photos used by the three economy 3-day packages.
+# Run from the siteeu folder:   sh scripts/fetch-economy-photos.sh   (then convert as described in ASSETS.md)
+set -e
+mkdir -p assets/source/economy
+UA="AyubowanBarcelonaSite/1.0 (one-off image download)"
+get() { echo "Downloading $1"; curl -fsSL -A "$UA" -o "assets/source/economy/$1.jpg" "$2"; sleep 1; }
+get eco-dorm-bunks "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Qsh_dorm_bunk_beds_%2810943035686%29.jpg/1920px-Qsh_dorm_bunk_beds_%2810943035686%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-sagrada-facade "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/119_Bas%C3%ADlica_de_la_Sagrada_Fam%C3%ADlia_%28Barcelona%29%2C_fa%C3%A7ana_del_c._Proven%C3%A7a.jpg/1920px-119_Bas%C3%ADlica_de_la_Sagrada_Fam%C3%ADlia_%28Barcelona%29%2C_fa%C3%A7ana_del_c._Proven%C3%A7a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-rambla-estudis "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Barcelona_-_Rambla_dels_Estudis_-_View_NNW.jpg/1920px-Barcelona_-_Rambla_dels_Estudis_-_View_NNW.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-boqueria-stalls "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Boqueria%2C_Barcelona_%28P1170752%29.jpg/1920px-Boqueria%2C_Barcelona_%28P1170752%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-barceloneta-sunset "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Sunset_at_L%27Estel_Ferit%2C_Barceloneta_%2810380980254%29.jpg/1920px-Sunset_at_L%27Estel_Ferit%2C_Barceloneta_%2810380980254%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-carrer-blai "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Blai_43.jpg/1920px-Blai_43.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-private-room "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Modern_double_bed_in_a_decorated_hotel_room.jpg/1920px-Modern_double_bed_in_a_decorated_hotel_room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-casa-batllo-roof "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Casa_Batll%C3%B3_01.jpg/1920px-Casa_Batll%C3%B3_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-pont-del-bisbe "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/PONT_del_CARRER_del_BISBE_-_panoramio.jpg/1920px-PONT_del_CARRER_del_BISBE_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-park-guell-bench "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Park_G%C3%BCell_-_50030738571.jpg/1920px-Park_G%C3%BCell_-_50030738571.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-montjuic-castle-walls "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/%CE%9A%CE%AC%CF%83%CF%84%CF%81%CE%BF_%CE%9C%CE%BF%CE%BD%CE%B6%CE%BF%CF%85%CE%AF%CE%BA_3231_-_3233.jpg/1920px-%CE%9A%CE%AC%CF%83%CF%84%CF%81%CE%BF_%CE%9C%CE%BF%CE%BD%CE%B6%CE%BF%CF%85%CE%AF%CE%BA_3231_-_3233.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-hotel-room "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Bed_in_hotel_room_2.jpg/1920px-Bed_in_hotel_room_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-hotel-breakfast "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/168_Petit-d%C3%A9jeuner_%C3%A0_l%27H%C3%B4tel_Lomipeau_%2836686208780%29.jpg/1920px-168_Petit-d%C3%A9jeuner_%C3%A0_l%27H%C3%B4tel_Lomipeau_%2836686208780%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-casa-mila-corner "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Antoni_Gaud%C3%AD-Casa_Mil%C3%A0-Barcelona.jpg/1920px-Antoni_Gaud%C3%AD-Casa_Mil%C3%A0-Barcelona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-el-born-square "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Barcelona_El_Born_%2850262879947%29.jpg/1920px-Barcelona_El_Born_%2850262879947%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-arc-de-triomf-avenue "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Barcelona_Arc_de_Triomf.jpg/1920px-Barcelona_Arc_de_Triomf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+get eco-port-vell-marina "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Barcelona_Port_Vell_2017_01.jpg/1920px-Barcelona_Port_Vell_2017_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"

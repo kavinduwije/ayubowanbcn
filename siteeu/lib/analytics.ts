@@ -105,10 +105,68 @@ export function enableAnalytics(id = siteConfig.googleAnalyticsMeasurementId): v
   trackAnalyticsPageView();
 }
 
+export type AnalyticsEventName =
+  | "whatsapp_click" | "email_click" | "phone_click" | "generate_lead" | "form_start" | "form_error";
+export type AnalyticsParams = Record<string, string | number | boolean | undefined | null>;
+
+/** Strip anything that could carry personal data: emails, phone-like digit runs, URLs with queries. */
+export function safeAnalyticsParams(params: AnalyticsParams): Record<string, string | number | boolean> {
+  const clean: Record<string, string | number | boolean> = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(key) || value === undefined || value === null) continue;
+    if (typeof value === "string") {
+      const text = value.trim().slice(0, 100);
+      if (!text || /@|\d[\d\s()+-]{6,}\d|[?#]/.test(text)) continue;
+      clean[key] = text;
+    } else if (typeof value === "number" ? Number.isFinite(value) : true) clean[key] = value;
+  }
+  return clean;
+}
+
+/**
+ * The one shared GA4 event helper. Consent-gated, private-page-gated, never throws.
+ * `beacon` keeps the hit alive when the click navigates (mailto:, same-tab links).
+ */
+export function trackEvent(name: AnalyticsEventName, params: AnalyticsParams = {}, options: { beacon?: boolean } = {}): void {
+  try {
+    if (!mayTrack()) return;
+    window.gtag?.("event", name, {
+      ...pageFields(), page_path: window.location.pathname, ...safeAnalyticsParams(params), send_to: activeId,
+      ...(options.beacon ? { transport_type: "beacon" } : {}),
+    });
+  } catch { /* Measurement must never break the page. */ }
+}
+
+/** Backwards-compatible wrapper: language is the only dimension. */
 export function trackAnalyticsEvent(name: "whatsapp_click" | "generate_lead", locale: "en" | "es"): void {
-  if (!mayTrack()) return;
-  // The only event dimension is the page language. No contact, quote, or booking data.
-  window.gtag?.("event", name, { ...pageFields(), send_to: activeId, language: locale });
+  trackEvent(name, { language: locale });
+}
+
+export type ContactMethod = "whatsapp" | "email" | "phone";
+export function contactLinkMethod(href: string, base = "https://ayubowanbarcelona.es"): ContactMethod | null {
+  try {
+    const url = new URL(href, base);
+    if (url.protocol === "mailto:") return "email";
+    if (url.protocol === "tel:") return "phone";
+    if (url.protocol === "whatsapp:" || /^(?:wa\.me|(?:api|web|chat)\.whatsapp\.com)$/.test(url.hostname)) return "whatsapp";
+  } catch { /* Not a link we measure. */ }
+  return null;
+}
+export const contactEventName: Record<ContactMethod, AnalyticsEventName> = {
+  whatsapp: "whatsapp_click", email: "email_click", phone: "phone_click",
+};
+
+/** Where on the page a link sits: an explicit data-track-location wins, then the nearest landmark. */
+export function linkLocation(link: Element): string {
+  const tagged = link.closest("[data-track-location]")?.getAttribute("data-track-location");
+  if (tagged) return tagged;
+  if (link.closest(".whatsapp-float")) return "floating_button";
+  if (link.closest("footer")) return "footer";
+  if (link.closest("header")) return "header";
+  if (link.closest("dialog")) return "dialog";
+  const section = link.closest("section[id], section[class]");
+  const label = section?.id || section?.classList?.[0];
+  return label ? label.replace(/-/g, "_").slice(0, 40) : "page";
 }
 
 export function disableAnalytics(): boolean {

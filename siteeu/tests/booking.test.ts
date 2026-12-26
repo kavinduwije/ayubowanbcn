@@ -48,6 +48,36 @@ test("multi-day itineraries carry the confirmed fixed package prices",()=>{
     assert.ok(p.basis.en && p.basis.es);
   }
 });
+test("economy 3-day packages carry the flyer prices, sorted low to high, with no invented solo rate",()=>{
+  const economy=experiences.filter(x=>x.economy);
+  assert.deepEqual(economy.map(x=>[x.slug,x.packagePrice!.from,x.packagePrice!.unit,x.packagePrice!.solo]),[["barcelona-3-day-economy-dorm",199,"person",undefined],["barcelona-3-day-economy-private-room",299,"person",undefined],["barcelona-3-day-smart-budget-hotel",349,"person",undefined]]);
+  for(const item of economy){
+    assert.equal(item.category,"multi-day"); assert.equal(item.days,3);
+    assert.equal(item.en.stops.length,3); assert.equal(item.es.stops.length,3);
+    assert.match(item.packagePrice!.basis.en,/Based on 2 sharing.*T-casual.*not included/);
+    assert.equal(item.economy!.tips.length,5);
+    assert.match(item.packagePrice!.basis.en,/guide included/); assert.match(item.packagePrice!.basis.es,/guía turístico local incluido/);
+    assert.ok(item.en.included.some(x=>/guide/.test(x)) && !item.en.excluded.some(x=>/guide/i.test(x)));
+    assert.equal(inquirySchema.safeParse({...valid(),experiences:[item.slug]}).success,true);
+  }
+  assert.equal(estimatePlan({experiences:["barcelona-3-day-economy-dorm"],guests:2,vehicle:"walking"}).total,398);
+  assert.equal(estimatePlan({experiences:["barcelona-3-day-economy-dorm"],guests:1,vehicle:"walking"}).total,199);
+  assert.equal(estimatePlan({experiences:["barcelona-3-day-smart-budget-hotel"],guests:3,vehicle:"walking"}).total,1047);
+});
+test("each economy package has its own photos, used nowhere else on the site",()=>{
+  const economy=experiences.filter(x=>x.economy), others=experiences.filter(x=>!x.economy);
+  const otherSrcs=new Set(others.flatMap(x=>[x.image,...(x.gallery??[]).map(g=>g.src)]));
+  const seen=new Set<string>();
+  for(const item of economy){
+    assert.ok(item.gallery && item.gallery.length>=5);
+    assert.equal(item.image,item.gallery![0].src);
+    for(const photo of item.gallery!){
+      assert.ok(photo.src.startsWith("/images/eco-"),photo.src);
+      assert.ok(!otherSrcs.has(photo.src),photo.src); assert.ok(!seen.has(photo.src),photo.src); seen.add(photo.src);
+      assert.ok(photo.credit?.name && photo.credit.url && photo.credit.license);
+    }
+  }
+});
 test("package estimates use per-person, solo and per-couple prices and skip guiding/transport allowances",()=>{
   const e=(slugs,guests,vehicle="walking")=>estimatePlan({experiences:slugs,guests,vehicle});
   assert.deepEqual(e(["barcelona-3-day-itinerary"],1),{host:0,transport:0,packages:649,total:649,custom:false});

@@ -1,0 +1,24 @@
+[
+ {
+  "tag": "en-desktop",
+  "errors": []
+ },
+ {
+  "tag": "en-mobile",
+  "errors": []
+ },
+ {
+  "tag": "es-desktop",
+  "errors": []
+ },
+ {
+  "tag": "es-mobile",
+  "errors": []
+ },
+ {
+  "events": [
+   "form_start:guide_page",
+   "generate_lead:guide_page"
+  ]
+ }
+]

@@ -44,7 +44,7 @@ const sectionCopy: Record<string, { en: [string, string]; es: [string, string] }
 
 /** Plain, search-friendly names for each experience. The poetic on-page H1 stays; titles, schema and AI summaries use these. */
 export const experienceNames: Record<string, Record<Locale, string>> = {
-  "barcelona-city-tour": { en: "Barcelona City Tour with a Private Guide", es: "Tour privado por Barcelona con guía" },
+  "barcelona-city-tour": { en: "Private Barcelona City Tour for Sri Lankan Travellers", es: "City tour privado por Barcelona para viajeros de Sri Lanka" },
   "barcelona-gaudi": { en: "Private Gaudí Tour in Barcelona", es: "Tour privado de Gaudí en Barcelona" },
   montserrat: { en: "Montserrat Day Trip from Barcelona", es: "Excursión a Montserrat desde Barcelona" },
   "costa-brava": { en: "Costa Brava Day Trip from Barcelona", es: "Excursión a la Costa Brava desde Barcelona" },
@@ -53,7 +53,7 @@ export const experienceNames: Record<string, Record<Locale, string>> = {
   "shopping-and-concierge": { en: "Barcelona Shopping & Concierge Day", es: "Día de compras y concierge en Barcelona" },
   "camp-nou-barca": { en: "Camp Nou & Barça Museum Visit", es: "Visita al Camp Nou y Museo del Barça" },
   "gothic-quarter": { en: "Gothic Quarter Private Walking Tour", es: "Visita privada al Barrio Gótico" },
-  "barcelona-nightlife": { en: "Barcelona Nightlife with a Local Host", es: "Vida nocturna en Barcelona con anfitrión" },
+  "barcelona-nightlife": { en: "Barcelona Nightlife Tour with a Local Host", es: "Plan nocturno en Barcelona: planes de noche con anfitrión" },
   "barcelona-city-beaches": { en: "Barcelona City Beaches Guided Day", es: "Día guiado por las playas de Barcelona" },
   "mallorca-island-escape": { en: "Private Mallorca Day Tour", es: "Excursión privada por Mallorca" },
   "ibiza-old-town-and-coast": { en: "Ibiza Old Town & Coast Private Tour", es: "Tour privado por Dalt Vila y la costa de Ibiza" },
@@ -65,7 +65,65 @@ export const experienceNames: Record<string, Record<Locale, string>> = {
   "barcelona-honeymoon-4-day": { en: "Barcelona Honeymoon: 4-Day Itinerary", es: "Luna de miel en Barcelona: 4 días" },
   "barcelona-small-groups-3-day": { en: "Barcelona in 3 Days for Families & Friends", es: "Barcelona en 3 días para familias y amigos" },
   "barcelona-small-groups-4-day": { en: "Barcelona in 4 Days for Families & Friends", es: "Barcelona en 4 días para familias y amigos" },
+  "barcelona-3-day-economy-dorm": { en: "Barcelona 3-Day Budget Package: Hostel Dorm Bed", es: "Barcelona en 3 días low cost: cama en hostel" },
+  "barcelona-3-day-economy-private-room": { en: "Barcelona 3-Day Economy Package: Private Room", es: "Barcelona en 3 días económico: habitación privada" },
+  "barcelona-3-day-smart-budget-hotel": { en: "Barcelona 3-Day Smart Budget Package: 2-Star Hotel", es: "Barcelona en 3 días: hotel de 2 estrellas y desayuno" },
 };
+/** Hand-written search snippets for pages with clear search demand (Search Console, Dec 2026). Keep under ~160 chars. */
+export const experienceMetaDescriptions: Record<string, Record<Locale, string>> = {
+  "barcelona-city-tour": {
+    en: "Private Barcelona city tour for Sri Lankan travellers and families: bus views, Gaudí and the sea with your own guide. Sinhala or Tamil on request. From €120.",
+    es: "City tour privado por Barcelona para viajeros de Sri Lanka: bus turístico, Gaudí y el mar con tu guía. Cingalés o tamil bajo petición. Desde 120 €.",
+  },
+  "barcelona-nightlife": {
+    en: "Barcelona at night with a private host: tapas in El Born, live jazz or flamenco and a planned ride home. A relaxed 4-hour evening from €160 for two.",
+    es: "Plan nocturno en Barcelona con anfitrión privado: tapas en El Born, jazz o flamenco y vuelta organizada. Planes de noche de 4 horas desde 160 € para dos.",
+  },
+};
+
+for (const [slug, stay, price] of [["barcelona-3-day-economy-dorm", ["a hostel dorm bed", "cama en dormitorio de hostel"], 199], ["barcelona-3-day-economy-private-room", ["a private room", "habitación privada"], 299], ["barcelona-3-day-smart-budget-hotel", ["a 2-star hotel + breakfast", "hotel 2 estrellas + desayuno"], 349]] as const) {
+  experienceMetaDescriptions[slug] = {
+    en: `Budget Barcelona in 3 days: 3 nights in ${stay[0]}, T-casual card and a guided route via Gaudí, the old town, coast and Montjuïc. From €${price} pp.`,
+    es: `Barcelona en 3 días low cost: 3 noches en ${stay[1]}, T-casual y ruta guiada por Gaudí, casco antiguo, costa y Montjuïc. Desde ${price} € p. p.`,
+  };
+}
+
+/** A two-sentence direct answer shown under the H1 (answer-engine friendly). Must stay true to the page. */
+export const experienceAnswers: Record<string, Record<Locale, string>> = {
+  "barcelona-city-tour": {
+    en: "This is a four-hour private Barcelona city tour built around the hop-on hop-off bus: an experienced guide helps you pick the stops, walks you to Gaudí landmarks or the seafront and explains the city as you go. Bus and attraction tickets are bought separately; guiding starts from €120 for 1–2 travellers.",
+    es: "Es un city tour privado de cuatro horas por Barcelona en torno al bus turístico: un guía experimentado te ayuda a elegir paradas, te acompaña a obras de Gaudí o al mar y te cuenta la ciudad. Los billetes del bus y las entradas son aparte; el guía cuesta desde 120 € para 1–2 viajeros.",
+  },
+  "barcelona-nightlife": {
+    en: "A private four-hour night out in Barcelona: tapas in El Born or the Gothic Quarter, live jazz, flamenco or a cocktail bar, and a planned journey home. Your host books around your taste; food, drinks and tickets are paid separately.",
+    es: "Un plan nocturno privado de cuatro horas en Barcelona: tapas en El Born o el Gótico, jazz en directo, flamenco o un bar de cócteles, y la vuelta organizada. Tu anfitrión reserva según tus gustos; comida, bebidas y entradas se pagan aparte.",
+  },
+};
+
+/** Extra page-specific questions, appended to the data-derived FAQ (and its FAQPage schema). */
+const experienceExtraFaqs: Record<string, Record<Locale, [string, string][]>> = {
+  "barcelona-city-tour": {
+    en: [
+      ["Is this a bus tour or a walking tour of Barcelona?", "Both. You ride the shared Barcelona City Tour hop-on hop-off bus between areas and walk with your private guide at the stops you choose, such as Sagrada Família, La Pedrera, Montjuïc or the seafront."],
+      ["Is there a Barcelona city tour for Sri Lankan travellers?", "Yes. Ayubowan Barcelona is run with Sri Lankan hospitality in mind: you can request a Sinhala- or Tamil-speaking guide, mention food preferences, and plan a slower pace for family. Guide language is subject to availability and confirmed in your written quote."],
+    ],
+    es: [
+      ["¿Es un tour en bus o a pie por Barcelona?", "Ambas cosas. Usas el bus turístico compartido de Barcelona City Tour para moverte entre zonas y caminas con tu guía privado en las paradas que elijas, como la Sagrada Família, La Pedrera, Montjuïc o el mar."],
+      ["¿Hay un city tour por Barcelona para viajeros de Sri Lanka?", "Sí. Ayubowan Barcelona nace de la hospitalidad de Sri Lanka: puedes pedir un guía que hable cingalés o tamil, indicar tus preferencias de comida y planear un ritmo tranquilo para la familia. El idioma del guía depende de la disponibilidad y se confirma en el presupuesto por escrito."],
+    ],
+  },
+  "barcelona-nightlife": {
+    en: [
+      ["What is a good night plan in Barcelona for first-timers?", "Start with tapas in El Born around 19:30–20:00, continue to live jazz or flamenco near Plaça Reial, then finish with a cocktail or a walk. Spaniards dine late, so clubs only get busy after midnight."],
+      ["Is it alcohol-free friendly?", "Yes. Drinks are always optional and your host can choose places with good non-alcoholic options, tea or desserts."],
+    ],
+    es: [
+      ["¿Qué plan nocturno en Barcelona recomiendas para una primera visita?", "Empieza con tapas en El Born hacia las 19:30–20:00, sigue con jazz o flamenco en directo cerca de Plaça Reial y termina con un cóctel o un paseo. Se cena tarde, así que las discotecas se animan después de medianoche."],
+      ["¿Hay planes de noche sin alcohol?", "Sí. La bebida es siempre opcional y tu anfitrión puede elegir sitios con buenas opciones sin alcohol, té o postres."],
+    ],
+  },
+};
+
 export function experienceName(experience: Experience, locale: Locale) {
   return experienceNames[experience.slug]?.[locale] ?? experience[locale].title;
 }
@@ -80,7 +138,7 @@ export function experienceFaqs(experience: Experience, locale: Locale): [string,
   const pace = copy.pace.replace(/\.$/, "");
   return [
     [t(`How long is the ${name}?`, `¿Cuánto dura «${name}»?`), t(`Plan for about ${duration}. ${pace}. Your final timings are agreed before booking.`, `${experience.days ? "Unos" : experience.hours === 1 ? "Aproximadamente" : "Unas"} ${duration}. ${pace}. El horario final se acuerda antes de reservar.`)],
-    [t(`Who is the ${name} best for?`, `¿Para quién es ideal «${name}»?`), t(`${copy.bestFor.replace(/\.$/, "")}. It is a private experience for your group only, shaped around your interests and pace.`, `${copy.bestFor.replace(/\.$/, "")}. Es una experiencia privada solo para tu grupo, adaptada a tus intereses y ritmo.`)],
+    [t(`Who is the ${name} best for?`, `¿Para quién es ideal «${name}»?`), experience.economy ? t(`${copy.bestFor.replace(/\.$/, "")}. A local travel guide joins you on the three itinerary days, and the price covers your accommodation and T-casual card; solo travellers pay the same per-person price.`, `${copy.bestFor.replace(/\.$/, "")}. Un guía turístico local te acompaña en los tres días del itinerario, y el precio cubre el alojamiento y la tarjeta T-casual; los viajeros solos pagan el mismo precio por persona.`) : t(`${copy.bestFor.replace(/\.$/, "")}. It is a private experience for your group only, shaped around your interests and pace.`, `${copy.bestFor.replace(/\.$/, "")}. Es una experiencia privada solo para tu grupo, adaptada a tus intereses y ritmo.`)],
     [t("What is included, and what should I budget for separately?", "¿Qué incluye y qué debo presupuestar aparte?"), t(`Proposed inclusions: ${list(copy.included)}. Budget separately for: ${list(copy.excluded)}.`, `Servicios propuestos: ${list(copy.included)}. A presupuestar aparte: ${list(copy.excluded)}.`)],
     [t("How much does it cost?", "¿Cuánto cuesta?"), experience.packagePrice
       ? t(`From €${experience.packagePrice.from} ${experience.packagePrice.unit === "couple" ? "per couple" : "per person"}${experience.packagePrice.solo ? ` (solo traveller from €${experience.packagePrice.solo})` : ""}. ${experience.packagePrice.basis.en}.${experience.packagePrice.upgrade ? ` ${experience.packagePrice.upgrade.en}.` : ""} Dates, hotel availability and the final total are confirmed in writing before you pay.`, `Desde ${experience.packagePrice.from} € ${experience.packagePrice.unit === "couple" ? "por pareja" : "por persona"}${experience.packagePrice.solo ? ` (viajero solo desde ${experience.packagePrice.solo} €)` : ""}. ${experience.packagePrice.basis.es}.${experience.packagePrice.upgrade ? ` ${experience.packagePrice.upgrade.es}.` : ""} Fechas, disponibilidad del hotel y total final se confirman por escrito antes del pago.`)
@@ -88,7 +146,8 @@ export function experienceFaqs(experience: Experience, locale: Locale): [string,
       ? t("The price is quoted personally for your dates, group size and chosen admissions. You receive a written quote and pay only after you accept it.", "El precio se calcula según tus fechas, el tamaño del grupo y las entradas elegidas. Recibes un presupuesto por escrito y solo pagas si lo aceptas.")
       : t(`Indicative hosting starts from €${experience.price} per private group of 1–2 travellers. Tickets, meals and transport are separate unless your written quote includes them, and the final price is confirmed before you pay.`, `La estimación del anfitrión empieza en ${experience.price} € por grupo privado de 1–2 viajeros. Entradas, comidas y transporte son aparte salvo que el presupuesto los incluya; el precio final se confirma antes de pagar.`)],
     [t("Can the guide speak Sinhala or Tamil?", "¿El guía puede hablar cingalés o tamil?"), t("You can request English, Spanish, Sinhala or Tamil when you enquire. Language and guide availability are confirmed in your written quote before booking.", "Puedes pedir inglés, español, cingalés o tamil en tu solicitud. El idioma y la disponibilidad del guía se confirman en el presupuesto antes de reservar.")],
-    [t("How do I book?", "¿Cómo se reserva?"), t("Send your dates, group and interests through Plan your trip or WhatsApp. Ayubowan Barcelona replies with a written quote; the booking is confirmed only after you accept the quote and pay.", "Envía tus fechas, grupo e intereses en Planea tu viaje o por WhatsApp. Ayubowan Barcelona responde con un presupuesto por escrito; la reserva se confirma solo cuando lo aceptas y pagas.")],
+    ...(experienceExtraFaqs[experience.slug]?.[locale] ?? []),
+    [t("How do I book?", "¿Cómo se reserva?"), t("Send your dates, group and interests through the enquiry form on this page, Plan your trip or WhatsApp. Ayubowan Barcelona replies with a written quote; the booking is confirmed only after you accept the quote and pay.", "Envía tus fechas, grupo e intereses con el formulario de esta página, en Planea tu viaje o por WhatsApp. Ayubowan Barcelona responde con un presupuesto por escrito; la reserva se confirma solo cuando lo aceptas y pagas.")],
   ];
 }
 
@@ -103,8 +162,8 @@ export function pageDetails(path: string, locale: Locale) {
   // Search titles: keyword-led names for experiences; drop the brand suffix when it would be truncated in results.
   const searchTitle = path === "/" ? textFor(locale, "Ayubowan Barcelona | Private Guides for Sri Lankan Travellers", "Ayubowan Barcelona | Guías privados para viajeros de Sri Lanka") : experience ? experienceName(experience, locale) : title;
   const metaTitle = path === "/" || searchTitle.length + brandSuffix.length > 65 ? { absolute: searchTitle } : searchTitle;
-  let metaDescription = description;
-  if (experience && description.length < 120) {
+  let metaDescription = (experience && experienceMetaDescriptions[experience.slug]?.[locale]) || description;
+  if (experience && !experienceMetaDescriptions[experience.slug] && description.length < 120) {
     const extra = experience.packagePrice ? textFor(locale, `${experienceDuration(experience, locale)} with 4-star hotel, breakfast and guide. From €${experience.packagePrice.from} ${experience.packagePrice.unit === "couple" ? "per couple" : "per person"}.`, `${experienceDuration(experience, locale)} con hotel de 4 estrellas, desayuno y guía. Desde ${experience.packagePrice.from} € ${experience.packagePrice.unit === "couple" ? "por pareja" : "por persona"}.`) : textFor(locale, `Private, ${experienceDuration(experience, locale)}, with an experienced tour guide. Request a quote.`, `Privada, ${experienceDuration(experience, locale)}, con guía turístico experimentado. Pide presupuesto.`);
     if (description.length + extra.length < 160) metaDescription = `${description} ${extra}`;
   }

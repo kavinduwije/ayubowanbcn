@@ -1,0 +1,225 @@
+[
+ {
+  "tag": "en-desktop",
+  "errors": [],
+  "experienceEvents": "see below",
+  "homeEvents": [
+   {
+    "name": "form_start",
+    "page_location": "http://127.0.0.1:3011/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Private Guides for Sri Lankan Travellers",
+    "page_path": "/",
+    "form_location": "home_contact",
+    "experience": "not_sure",
+    "language": "en",
+    "send_to": "G-210T1MNEKE"
+   },
+   {
+    "name": "email_click",
+    "page_location": "http://127.0.0.1:3011/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Private Guides for Sri Lankan Travellers",
+    "page_path": "/",
+    "link_location": "home_contact",
+    "language": "en",
+    "contact_method": "email",
+    "send_to": "G-210T1MNEKE",
+    "transport_type": "beacon"
+   },
+   {
+    "name": "whatsapp_click",
+    "page_location": "http://127.0.0.1:3011/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Private Guides for Sri Lankan Travellers",
+    "page_path": "/",
+    "link_location": "floating_button",
+    "language": "en",
+    "contact_method": "whatsapp",
+    "send_to": "G-210T1MNEKE",
+    "transport_type": "beacon"
+   }
+  ]
+ },
+ {
+  "tag": "en-mobile",
+  "errors": [],
+  "experienceEvents": "see below",
+  "homeEvents": [
+   {
+    "name": "form_start",
+    "page_location": "http://127.0.0.1:3011/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Private Guides for Sri Lankan Travellers",
+    "page_path": "/",
+    "form_location": "home_contact",
+    "experience": "not_sure",
+    "language": "en",
+    "send_to": "G-210T1MNEKE"
+   },
+   {
+    "name": "email_click",
+    "page_location": "http://127.0.0.1:3011/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Private Guides for Sri Lankan Travellers",
+    "page_path": "/",
+    "link_location": "home_contact",
+    "language": "en",
+    "contact_method": "email",
+    "send_to": "G-210T1MNEKE",
+    "transport_type": "beacon"
+   },
+   {
+    "name": "whatsapp_click",
+    "page_location": "http://127.0.0.1:3011/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Private Guides for Sri Lankan Travellers",
+    "page_path": "/",
+    "link_location": "floating_button",
+    "language": "en",
+    "contact_method": "whatsapp",
+    "send_to": "G-210T1MNEKE",
+    "transport_type": "beacon"
+   }
+  ]
+ },
+ {
+  "tag": "es-desktop",
+  "errors": [],
+  "experienceEvents": "see below",
+  "homeEvents": [
+   {
+    "name": "form_start",
+    "page_location": "http://127.0.0.1:3011/es/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Guías privados para viajeros de Sri Lanka",
+    "page_path": "/es/",
+    "form_location": "home_contact",
+    "experience": "not_sure",
+    "language": "es",
+    "send_to": "G-210T1MNEKE"
+   },
+   {
+    "name": "email_click",
+    "page_location": "http://127.0.0.1:3011/es/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Guías privados para viajeros de Sri Lanka",
+    "page_path": "/es/",
+    "link_location": "home_contact",
+    "language": "es",
+    "contact_method": "email",
+    "send_to": "G-210T1MNEKE",
+    "transport_type": "beacon"
+   },
+   {
+    "name": "whatsapp_click",
+    "page_location": "http://127.0.0.1:3011/es/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Guías privados para viajeros de Sri Lanka",
+    "page_path": "/es/",
+    "link_location": "floating_button",
+    "language": "es",
+    "contact_method": "whatsapp",
+    "send_to": "G-210T1MNEKE",
+    "transport_type": "beacon"
+   }
+  ]
+ },
+ {
+  "tag": "es-mobile",
+  "errors": [],
+  "experienceEvents": "see below",
+  "homeEvents": [
+   {
+    "name": "form_start",
+    "page_location": "http://127.0.0.1:3011/es/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Guías privados para viajeros de Sri Lanka",
+    "page_path": "/es/",
+    "form_location": "home_contact",
+    "experience": "not_sure",
+    "language": "es",
+    "send_to": "G-210T1MNEKE"
+   },
+   {
+    "name": "email_click",
+    "page_location": "http://127.0.0.1:3011/es/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Guías privados para viajeros de Sri Lanka",
+    "page_path": "/es/",
+    "link_location": "home_contact",
+    "language": "es",
+    "contact_method": "email",
+    "send_to": "G-210T1MNEKE",
+    "transport_type": "beacon"
+   },
+   {
+    "name": "whatsapp_click",
+    "page_location": "http://127.0.0.1:3011/es/",
+    "page_referrer": "",
+    "page_title": "Ayubowan Barcelona | Guías privados para viajeros de Sri Lanka",
+    "page_path": "/es/",
+    "link_location": "floating_button",
+    "language": "es",
+    "contact_method": "whatsapp",
+    "send_to": "G-210T1MNEKE",
+    "transport_type": "beacon"
+   }
+  ]
+ },
+ {
+  "tag": "event-capture-experience-page",
+  "events": [
+   {
+    "name": "form_start",
+    "page_location": "http://127.0.0.1:3011/experiences/montserrat/",
+    "page_referrer": "",
+    "page_title": "Montserrat Day Trip from Barcelona | Ayubowan Barcelona",
+    "page_path": "/experiences/montserrat/",
+    "form_location": "experience_page",
+    "experience": "montserrat",
+    "language": "en",
+    "send_to": "G-210T1MNEKE"
+   },
+   {
+    "name": "form_error",
+    "page_location": "http://127.0.0.1:3011/experiences/montserrat/",
+    "page_referrer": "",
+    "page_title": "Montserrat Day Trip from Barcelona | Ayubowan Barcelona",
+    "page_path": "/experiences/montserrat/",
+    "form_location": "experience_page",
+    "error_type": "validation",
+    "error_field": "name",
+    "language": "en",
+    "send_to": "G-210T1MNEKE"
+   },
+   {
+    "name": "whatsapp_click",
+    "page_location": "http://127.0.0.1:3011/experiences/montserrat/",
+    "page_referrer": "",
+    "page_title": "Montserrat Day Trip from Barcelona | Ayubowan Barcelona",
+    "page_path": "/experiences/montserrat/",
+    "link_location": "experience_page",
+    "language": "en",
+    "contact_method": "whatsapp",
+    "send_to": "G-210T1MNEKE",
+    "transport_type": "beacon"
+   },
+   {
+    "name": "generate_lead",
+    "page_location": "http://127.0.0.1:3011/experiences/montserrat/",
+    "page_referrer": "",
+    "page_title": "Montserrat Day Trip from Barcelona | Ayubowan Barcelona",
+    "page_path": "/experiences/montserrat/",
+    "form_location": "experience_page",
+    "experience": "montserrat",
+    "experience_category": "day-trip",
+    "group_size": 2,
+    "flexible_dates": true,
+    "contact_method": "whatsapp",
+    "language": "en",
+    "send_to": "G-210T1MNEKE"
+   }
+  ]
+ }
+]
