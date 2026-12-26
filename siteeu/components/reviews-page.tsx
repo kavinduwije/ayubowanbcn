@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { ArrowRight, Camera, CheckCircle2, LoaderCircle, LockKeyhole, Trash2 } from "lucide-react";
+import { Fireworks } from "./fireworks";
 import { ReviewAvatar } from "./review-avatar";
 import { emptyReview, REVIEW_MAX, reviewFields, validateReview, type PublicReview, type ReviewField, type ReviewValues } from "@/lib/reviews";
 import { localPath, textFor, type Locale } from "@/lib/site-config";
@@ -105,7 +106,7 @@ function ReviewForm({ locale }: { locale: Locale }) {
     } finally { setSending(false); }
   }
 
-  if (done) return <div className="enquiry-form enquiry-success" id="write-a-review" role="status"><span className="enquiry-success-icon"><CheckCircle2 size={34} aria-hidden="true"/></span><h3 ref={doneHeading} tabIndex={-1}>{t(`Thank you, ${values.firstName.trim()}.`, `Gracias, ${values.firstName.trim()}.`)}</h3><p>{t("We have your review. It will appear on this page once our team has checked it.", "Hemos recibido tu reseña. Aparecerá en esta página cuando nuestro equipo la revise.")}</p></div>;
+  if (done) return <div className="enquiry-form enquiry-success" id="write-a-review" role="status"><Fireworks/><span className="enquiry-success-icon"><CheckCircle2 size={34} aria-hidden="true"/></span><h3 ref={doneHeading} tabIndex={-1}>{t(`Thank you, ${values.firstName.trim()}.`, `Gracias, ${values.firstName.trim()}.`)}</h3><p>{t("Your review was sent successfully. It will appear on this page once our team has checked it.", "Tu reseña se ha enviado correctamente. Aparecerá en esta página cuando nuestro equipo la revise.")}</p></div>;
   return <form ref={form} id="write-a-review" className="enquiry-form review-form" noValidate onSubmit={submit} aria-labelledby={`${id}-title`}>
     <div className="enquiry-heading"><h2 id={`${id}-title`}>{t("Write a review", "Escribe una reseña")}</h2></div>
     <div className="review-photo">
