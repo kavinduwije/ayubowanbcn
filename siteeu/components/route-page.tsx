@@ -7,6 +7,7 @@ import { type Locale } from "@/lib/site-config";
 import { TravelTipsPage } from "./travel-tips-page";
 import { GuidePage } from "./guide-page";
 import { travelGuides } from "@/lib/travel-guides";
+import { travelTipsPath } from "@/lib/travel-tips";
 import { publicPaths, canonicalUrl, languageAlternates, pageDetails, structuredData } from "@/lib/seo";
 type Props = { params: Promise<{segments?:string[]}>; };
 
@@ -23,7 +24,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   const {metaTitle,metaDescription:description,image,imageAlt,guide,note}=pageDetails(path,locale);
   const title=typeof metaTitle==="string"?metaTitle:metaTitle.absolute;
   const canonical=canonicalUrl(path,locale);
-  return {title:metaTitle,description,alternates:{canonical,languages:languageAlternates(path)},openGraph:{title,description,url:canonical,type:guide||note?"article":"website",locale:locale==="es"?"es_ES":"en_GB",alternateLocale:locale==="es"?["en_GB"]:["es_ES"],images:[{url:image,alt:imageAlt}]},twitter:{card:"summary_large_image",title,description,images:[image]}};
+  return {title:metaTitle,description,alternates:{canonical,languages:languageAlternates(path)},openGraph:{title,description,url:canonical,type:guide||note||path===travelTipsPath?"article":"website",locale:locale==="es"?"es_ES":"en_GB",alternateLocale:locale==="es"?["en_GB"]:["es_ES"],images:[{url:image,alt:imageAlt}]},twitter:{card:"summary_large_image",title,description,images:[image]}};
 }
 export default async function SitePage({params}:Props) {
   const {locale,parts,path}=resolve((await params).segments);

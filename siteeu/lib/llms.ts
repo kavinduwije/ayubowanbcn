@@ -2,6 +2,7 @@ import { experienceDuration, experiences } from "./experiences.ts";
 import { canonicalUrl, experienceName, pageDetails } from "./seo.ts";
 import { faqs, travelNotes } from "./travel-notes.ts";
 import { travelGuides } from "./travel-guides.ts";
+import { tipFaqs, travelTipsPath } from "./travel-tips.ts";
 import { siteConfig } from "./site-config.ts";
 
 // llms.txt (https://llmstxt.org): a plain-Markdown map of the site for answer engines and AI assistants.
@@ -34,6 +35,11 @@ export function llmsText() {
     "",
     ...itineraries.map(item => link(experienceName(item, "en"), `/experiences/${item.slug}`, `${item.en.description} ${experienceDuration(item, "en")}; ${item.packagePrice ? `package from €${item.packagePrice.from} ${item.packagePrice.unit === "couple" ? "per couple" : "per person"}${item.packagePrice.solo ? ` (solo traveller from €${item.packagePrice.solo})` : ""}: ${item.packagePrice.basis.en}${item.packagePrice.upgrade ? `; ${item.packagePrice.upgrade.en}` : ""}` : priceNote(item.price)}. Best for: ${item.en.bestFor}.`)),
     "",
+    "## Travelling safely in Spain and Barcelona",
+    "",
+    link("Spain travel tips", travelTipsPath, pageDetails(travelTipsPath, "en").description),
+    "",
+    ...tipFaqs.en.flatMap(([question, answer]) => [`### ${question}`, "", answer, ""]),
     "## Practical guides for Sri Lankans in Barcelona and Spain",
     "",
     ...travelGuides.map(guide => link(guide.title.en, `/${guide.slug}`, guide.answer.en)),
@@ -44,7 +50,6 @@ export function llmsText() {
     "## Travel notes",
     "",
     link("All travel guides and notes", "/travel-notes", pageDetails("/travel-notes", "en").description),
-    link("Spain travel tips", "/spain-travel-tips", pageDetails("/spain-travel-tips", "en").description),
     link("Traveller reviews", "/reviews", pageDetails("/reviews", "en").description),
     ...travelNotes.map(note => link(note.title.en, `/travel-notes/${note.slug}`, note.description.en)),
     "",

@@ -1,7 +1,7 @@
 import { experienceDuration, experiences, type Experience } from "./experiences.ts";
 import { faqs, travelNotes } from "./travel-notes.ts";
 import { guidesReviewedAt, relatedGuideSlugs, travelGuides } from "./travel-guides.ts";
-import { tipFaqs, travelTipsPath, travelTipsReviewedAt } from "./travel-tips.ts";
+import { tipFaqs, tipSources, travelTipsImage, travelTipsPath, travelTipsPublishedAt, travelTipsReviewedAt } from "./travel-tips.ts";
 import { localPath, siteConfig, textFor, type Locale } from "./site-config.ts";
 
 export const publicPaths = ["/", "/experiences", "/plan-your-trip", "/travel-notes", "/spain-travel-tips", "/reviews", "/privacy", "/booking-terms", "/legal", ...experiences.map(x => `/experiences/${x.slug}`), ...travelNotes.map(x => `/travel-notes/${x.slug}`), ...travelGuides.map(x => `/${x.slug}`)];
@@ -30,12 +30,12 @@ const sectionCopy: Record<string, { en: [string, string]; es: [string, string] }
     es: ["Guías y consejos locales de Barcelona", "Guías de Barcelona para viajeros de Sri Lanka, sabores familiares, primeros días en la ciudad y descubrimientos tranquilos de Ayubowan Barcelona."],
   },
   "/spain-travel-tips": {
-    en: ["Spain Travel Tips: How to Travel Safely", "Spain travel tips for a safe trip: avoid pickpockets and scams, read beach flags, stay cool, save 112 and know what to do if something goes wrong."],
-    es: ["Consejos para viajar seguro por España", "Consejos para viajar seguro por España: evita hurtos y estafas, entiende las banderas de la playa, guarda el 112 y aprende qué hacer si algo sale mal."],
+    en: ["Spain Travel Tips: Stay Safe and Avoid Pickpockets", "Is Spain safe? Practical travel tips for Barcelona and beyond: avoid pickpockets and tourist scams, read beach flags, and know what to do if you are robbed."],
+    es: ["Consejos para viajar seguro por España y evitar robos", "¿Es seguro viajar a España? Consejos para Barcelona y todo el país: evita carteristas y estafas, entiende las banderas de playa y qué hacer si te roban."],
   },
   "/reviews": {
-    en: ["Traveller Reviews", "Read reviews from travellers who explored Barcelona with Ayubowan Barcelona, and share your own experience with a profile picture or your initials."],
-    es: ["Reseñas de viajeros", "Lee reseñas de quienes descubrieron Barcelona con Ayubowan Barcelona y comparte tu propia experiencia con una foto de perfil o tus iniciales."],
+    en: ["Barcelona Tour Guide Reviews", "Read Ayubowan Barcelona reviews from travellers who explored the city with our private guides, or share your own experience of Barcelona and Catalonia."],
+    es: ["Reseñas de guías en Barcelona", "Lee reseñas de Ayubowan Barcelona escritas por viajeros que descubrieron la ciudad con nuestros guías privados, o comparte tu propia experiencia."],
   },
   "/privacy": {
     en: ["Privacy Notice", "How Ayubowan Barcelona handles travel enquiries, personal data, optional Google Analytics and Meta advertising, cookie choices and your privacy requests."],
@@ -178,8 +178,8 @@ export function pageDetails(path: string, locale: Locale) {
   }
   return {
     title, description, metaTitle, metaDescription,
-    image: experience?.image ?? note?.image ?? guide?.image ?? "/images/barcelona.webp",
-    imageAlt: experience?.imageAlt ?? note?.alt ?? guide?.imageAlt[locale] ?? textFor(locale, "Barcelona and Sagrada Família", "Barcelona y la Sagrada Família"),
+    image: experience?.image ?? note?.image ?? guide?.image ?? (path === travelTipsPath ? travelTipsImage.src : "/images/barcelona.webp"),
+    imageAlt: experience?.imageAlt ?? note?.alt ?? guide?.imageAlt[locale] ?? (path === travelTipsPath ? travelTipsImage.alt[locale] : undefined) ?? textFor(locale, "Barcelona and Sagrada Família", "Barcelona y la Sagrada Família"),
     experience, note, guide,
   };
 }
@@ -217,7 +217,11 @@ export function structuredData(path: string, locale: Locale) {
     graph[2].dateModified = guide.reviewedAt ?? guidesReviewedAt;
     graph[2].relatedLink = (relatedGuideSlugs[guide.slug] ?? []).map(slug => canonicalUrl(`/${slug}`, locale));
   }
-  if (path === travelTipsPath) graph[2].dateModified = travelTipsReviewedAt;
+  if (path === travelTipsPath) {
+    graph.push({ "@type": "Article", "@id": `${url}#article`, headline: title, description, image: `${siteConfig.url}${image}`, url, inLanguage: locale, author: { "@id": organizationId }, publisher: { "@id": organizationId }, mainEntityOfPage: { "@id": pageId }, datePublished: travelTipsPublishedAt, dateModified: travelTipsReviewedAt, citation: tipSources.map(source => source.url) });
+    graph[2].mainEntity = { "@id": `${url}#article` };
+    graph[2].dateModified = travelTipsReviewedAt;
+  }
   const listed = path === "/experiences" ? experiences : path === "/" ? experiences.filter(item => item.category === "multi-day") : [];
   if (listed.length) {
     graph.push({ "@type": "ItemList", "@id": `${url}#experiences`, name: path === "/" ? textFor(locale, "Multi-day Barcelona itineraries", "Itinerarios de varios días en Barcelona") : textFor(locale, "Private Barcelona experiences", "Experiencias privadas en Barcelona"), numberOfItems: listed.length, itemListElement: listed.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: experienceName(item, locale), url: canonicalUrl(`/experiences/${item.slug}`, locale) })) });

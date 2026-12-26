@@ -16,7 +16,14 @@ Your existing Basic subscription covers this website hosting. This deployment do
 
 ## Updating the website
 
-**Newest local release — Spain Travel Tips and Reviews, 27 December 2026, not deployed:** [ayubowan-siteeu-travel-tips-reviews-20261227.zip](./ayubowan-siteeu-travel-tips-reviews-20261227.zip), 43,080,653 bytes, SHA-256 `695a93633bb62707c16f9c399dce62d7a7fafcb1625475fd07666a3dbf24616b`. Includes everything in the phone-text release below (checked file by file as live on 27 December), plus:
+**Newest local release — SEO for travel tips and reviews, 27 December 2026, not deployed:** [ayubowan-siteeu-tips-reviews-seo-20261227.zip](./ayubowan-siteeu-tips-reviews-seo-20261227.zip), 43,095,925 bytes, SHA-256 `1493e4a26a7ea4b9ad23a1d8b9640684ed2ae219ab5c6b911a1a74f6f4ea6d6b`. Includes everything in the travel tips and reviews release below, plus:
+- `robots.txt` now allows `/api/reviews`, so search engines can load published reviews. Studio and all other APIs stay blocked.
+- New search titles and descriptions for both pages (EN/ES), Article data, breadcrumbs, images and date in the sitemap for the tips page, and three new answered questions (Barcelona safety, pickpockets, what to do if robbed).
+- Links to the tips page from the home/travel notes cards and the guide pages; links from the tips and reviews pages to related tours. The tips answers are also in `llms.txt`.
+- No star-rating markup: Google does not show stars for a business's reviews on its own site. The reviews page says that reviews are not automatically matched to a booking.
+- Validation: build, 54 unit tests, SEO audit, reviews, meals, payments and weather tests, and browser checks at 390px and 1440px. Upload/extract at `/domains/ayubowanbarcelona.es/`, then run `npm run indexnow`.
+
+**Previous release — Spain Travel Tips and Reviews, 27 December 2026, live:** [ayubowan-siteeu-travel-tips-reviews-20261227.zip](./ayubowan-siteeu-travel-tips-reviews-20261227.zip), 43,080,653 bytes, SHA-256 `695a93633bb62707c16f9c399dce62d7a7fafcb1625475fd07666a3dbf24616b`. Includes everything in the phone-text release below (checked file by file as live on 27 December), plus:
 - `/spain-travel-tips/` and `/es/spain-travel-tips/`: an hour-by-hour safety guide (`lib/travel-tips.ts`, sources and review date on the page).
 - `/reviews/` and `/es/reviews/`: public reviews and a form (first name, last name, email, phone, optional picture, review). Without a picture, the initials are shown. New reviews wait for approval in Studio, where they can be published, hidden or deleted. Email and phone are only visible in Studio.
 - Storage: a new `reviews` table is created automatically in the existing private `enquiries.sqlite`; pictures are stored in that table as 320px JPEGs. No configuration change is needed. If Resend is configured for enquiries, new reviews also send a notification.

@@ -823,3 +823,14 @@ img[src="/images/girona.webp"] { object-position: 78% center; }
 .desktop-nav a,.header-cta{white-space:nowrap}
 @media(max-width:1060px){.desktop-nav{display:none}.menu-toggle{display:flex}}
 @media(min-width:1061px) and (max-width:1300px){.site-header{padding-inline:26px}.desktop-nav{gap:20px;padding-left:0}}
+.tips-page .breadcrumbs+.tips-intro{padding-top:36px}
+.tips-hour-body>.text-link{margin-top:22px;font-size:14px;color:inherit}
+.tips-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:38px;padding:26px 30px;border-radius:10px;background:linear-gradient(100deg,#fdebd2,#ffdf8a 55%,#ffc488);color:var(--ink)}
+.tips-banner strong{display:block;font:400 30px/1.15 var(--serif);color:var(--maroon)}
+.tips-banner span span{display:block;font-size:14px;margin-top:6px}
+.tips-banner>svg{flex-shrink:0;color:var(--maroon)}
+.tips-banner:focus-visible{outline:2px solid var(--maroon);outline-offset:4px}
+.reviews-about{padding-bottom:90px}
+.reviews-about h2{font-size:34px}
+.reviews-about>p{max-width:62ch;margin:14px 0 22px}
+@media(max-width:700px){.tips-banner{padding:22px 20px}.tips-banner strong{font-size:26px}}

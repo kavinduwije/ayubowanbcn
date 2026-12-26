@@ -177,4 +177,13 @@ const llms = await readFile('out/llms.txt', 'utf8');
 assert.match(llms, /^# Ayubowan Barcelona\n\n> /, 'llms.txt must start with a title and summary');
 for (const path of publicPaths.filter(path => path !== '/')) assert.ok(llms.includes(`(${canonicalUrl(path)})`), `llms.txt missing ${path}`);
 console.log('PASS concise titles, experience itineraries + FAQs, experience ItemList, image sitemap and llms.txt');
+// Reviews are loaded in the browser: crawlers can only see them if the public endpoint is allowed, while other APIs stay blocked.
+assert.match(robots, /^Allow: \/api\/reviews$/m);
+assert.match(robots, /^Disallow: \/api\/$/m);
+for (const { url, html } of pages.filter(page => page.path === '/spain-travel-tips')) {
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+  const article = graph.find(node => node['@type'] === 'Article');
+  assert.ok(article?.citation.length >= 5 && html.includes(`<time dateTime="${article.dateModified}"`), `Tips article data incomplete: ${url}`);
+}
+console.log('PASS crawlable reviews endpoint and travel tips article data');
 console.log('SEO export audit passed. Google indexing and rankings are assessed separately in Search Console.');

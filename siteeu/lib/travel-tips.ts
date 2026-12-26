@@ -6,15 +6,17 @@ type Copy = Record<Locale, string>;
 const copy = (en: string, es: string): Copy => ({ en, es });
 
 export const travelTipsPath = "/spain-travel-tips";
+export const travelTipsPublishedAt = "2026-12-27";
 export const travelTipsReviewedAt = "2026-12-27";
 
 export type TipHour = {
-  time: string; place: Copy; title: Copy; story: Copy; tips: Copy[];
+  time: string; place: Copy; link?: { path: string; label: Copy }; title: Copy; story: Copy; tips: Copy[];
   image?: { src: string; alt: Copy; credit: { name: string; url: string } };
 };
 export const tipHours: TipHour[] = [
   {
     time: "09:00", place: copy("At the airport", "En el aeropuerto"),
+    link: { path: "/experiences/airport-welcome/", label: copy("Be met at Barcelona airport", "Que te reciban en el aeropuerto de Barcelona") },
     title: copy("Land slowly.", "Aterriza con calma."),
     story: copy("You are tired, excited and holding everything you own. Give yourself five quiet minutes before you walk out.", "Llegas con cansancio, ilusión y todo tu equipaje encima. Date cinco minutos de calma antes de salir."),
     tips: [
@@ -46,6 +48,7 @@ export const tipHours: TipHour[] = [
   },
   {
     time: "17:00", place: copy("At the beach", "En la playa"),
+    link: { path: "/experiences/barcelona-city-beaches/", label: copy("Barcelona’s beaches with a guide", "Las playas de Barcelona con guía") },
     title: copy("Read the flag before the water.", "Mira la bandera antes que el agua."),
     story: copy("The Mediterranean looks gentle, and on some days it is not. The flag by the lifeguard tower tells you which day it is.", "El Mediterráneo parece tranquilo, y algunos días no lo es. La bandera junto al socorrista te dice qué día es hoy."),
     tips: [
@@ -67,6 +70,7 @@ export const tipHours: TipHour[] = [
   },
   {
     time: "00:30", place: copy("The way home", "De vuelta a casa"),
+    link: { path: "/experiences/barcelona-nightlife/", label: copy("A Barcelona night with a host", "Una noche en Barcelona con anfitrión") },
     title: copy("Leave together.", "Volved juntos."),
     story: copy("Spanish nights are long and lovely. Decide how you are getting home before the evening begins.", "Las noches aquí son largas y bonitas. Decide cómo vas a volver antes de que empiecen."),
     tips: [
@@ -77,6 +81,9 @@ export const tipHours: TipHour[] = [
     image: { src: "/images/barcelona-nightlife.webp", alt: copy("Barcelona’s lights at night", "Las luces de Barcelona de noche"), credit: { name: "Alp Ancel / Unsplash", url: "https://unsplash.com/photos/a-city-at-night-s1E8gYn8guw" } },
   },
 ];
+
+/** Used for search previews and social sharing. */
+export const travelTipsImage = tipHours[3].image!;
 
 export const tipTricks: { name: Copy; scene: Copy; move: Copy }[] = [
   { name: copy("The helpful stranger", "El desconocido amable"), scene: copy("“You have something on your jacket.” While one person cleans the stain, another empties your pocket.", "«Tienes una mancha en la chaqueta». Mientras uno la limpia, otro te vacía el bolsillo."), move: copy("Say “No, gracias”, hold your bag and keep walking. Clean it later.", "Di «No, gracias», sujeta el bolso y sigue andando. Ya lo limpiarás.") },
@@ -129,12 +136,18 @@ export const tipRecovery: { title: Copy; text: Copy; link?: { path: string; labe
 export const tipFaqs: Record<Locale, [string, string][]> = {
   en: [
     ["Is Spain safe for tourists?", "Yes. Spain’s official tourism site describes it as one of the safest countries in the world. The most common problem for visitors is petty theft in crowded places, so look after your bag and phone."],
+    ["Is Barcelona safe for tourists?", "Yes. The city council describes Barcelona as a friendly and safe city with a relatively low crime rate compared to other big cities. Pickpocketing is the main thing to watch for."],
+    ["Where are pickpockets most common in Barcelona?", "In crowded places popular with visitors, such as metro stations and around monuments. Keep your bag closed and in front of you, and keep your phone away from metro doors."],
+    ["What should I do if I am robbed in Spain?", "Get to a safe place and call 112 if anyone is hurt or in danger. Then block your cards and phone, and make a police report, called a denuncia. Your travel insurer may ask for a copy."],
     ["What is the emergency number in Spain?", "Call 112 for police, ambulance or fire. It is free, works across Spain and offers telephone interpreting in several languages."],
     ["Do I need to carry my passport in Spain?", "You must show photo ID if a police officer asks for it. Keep a separate copy of your passport’s photo page in case the original is lost."],
     ["What is the AlertCops app?", "AlertCops is a free app from Spain’s Ministry of the Interior. You can chat with the police, with translation into more than 100 languages, and share your location with people you trust."],
   ],
   es: [
     ["¿Es España un país seguro para turistas?", "Sí. La web oficial de turismo de España lo describe como uno de los países más seguros del mundo. El problema más habitual son los hurtos en lugares concurridos, así que vigila el bolso y el móvil."],
+    ["¿Es Barcelona segura para turistas?", "Sí. El Ayuntamiento la describe como una ciudad acogedora y segura, con un índice de delincuencia relativamente bajo frente a otras grandes ciudades. Los carteristas son la principal preocupación."],
+    ["¿Dónde hay más carteristas en Barcelona?", "En lugares concurridos y turísticos, como las estaciones de metro y los alrededores de los monumentos. Lleva el bolso cerrado y por delante, y aleja el móvil de las puertas del metro."],
+    ["¿Qué hago si me roban en España?", "Ponte a salvo y llama al 112 si hay heridos o peligro. Después bloquea las tarjetas y el móvil y presenta una denuncia. Tu seguro de viaje puede pedirte una copia."],
     ["¿Cuál es el número de emergencias en España?", "Llama al 112 para policía, ambulancia o bomberos. Es gratuito, funciona en toda España y ofrece interpretación telefónica en varios idiomas."],
     ["¿Tengo que llevar el pasaporte encima?", "Debes mostrar un documento con foto si un agente te lo pide. Guarda aparte una copia de la página de datos por si pierdes el original."],
     ["¿Qué es la aplicación AlertCops?", "AlertCops es una aplicación gratuita del Ministerio del Interior. Permite chatear con la policía, con traducción a más de 100 idiomas, y compartir tu ubicación con personas de confianza."],
